@@ -1,0 +1,55 @@
+CLASSICAL MODELS EXPERIMENT
+20260624_091936
+
+Loading dataset...
+Samples: 18846
+Classes: 20
+
+Dataset split
+Train: 12060
+Validation: 3016
+Test: 3770
+
+Majority baseline: 0.0531
+Logistic Regression
+Test accuracy: 0.7599
+Training time: 19.49 sec
+Linear SVM
+Test accuracy: 0.7570
+Training time: 1.31 sec
+Naive Bayes
+Test accuracy: 0.7589
+Training time: 0.87 sec
+Random Forest
+Test accuracy: 0.6446
+Training time: 3.93 sec
+KNN
+Test accuracy: 0.1345
+Training time: 1.41 sec
+
+
+FINAL RANKING
+Logistic Regression       0.7599
+
+Ranking saved: logs/final_ranking_20260624_091936.csv
+Log saved: logs/classic_models_20260624_091936.txt
+Naive Bayes               0.7589
+
+Ranking saved: logs/final_ranking_20260624_091936.csv
+Log saved: logs/classic_models_20260624_091936.txt
+Linear SVM                0.7570
+
+Ranking saved: logs/final_ranking_20260624_091936.csv
+Log saved: logs/classic_models_20260624_091936.txt
+Random Forest             0.6446
+
+Ranking saved: logs/final_ranking_20260624_091936.csv
+Log saved: logs/classic_models_20260624_091936.txt
+KNN                       0.1345
+
+Ranking saved: logs/final_ranking_20260624_091936.csv
+Log saved: logs/classic_models_20260624_091936.txt
+Dummy Majority            0.0531
+
+Ranking saved: logs/final_ranking_20260624_091936.csv
+Log saved: logs/classic_models_20260624_091936.txt

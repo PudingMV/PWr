@@ -85,7 +85,8 @@ print("\nLoading dataset...")
 dataset = fetch_20newsgroups(
     subset="all",
     shuffle=True,
-    random_state=42
+    random_state=42,
+    remove=("headers", "footers", "quotes")
 )
 
 print("Samples:", len(dataset.data))
@@ -312,8 +313,8 @@ Pipeline([
 {
     "tfidf__stop_words":[None,"english"],
     "tfidf__max_features":[
-        5000,
-        10000
+        50000,
+        100000
     ],
 
     "classifier__n_estimators":[
@@ -343,8 +344,8 @@ Pipeline([
     "tfidf__stop_words":[None,"english"],
 
     "tfidf__max_features":[
-        10000,
-        30000
+        50000,
+        100000
     ],
 
     "classifier__n_neighbors":[
@@ -463,242 +464,6 @@ for name,(pipeline,params) in models.items():
         "sec"
     )
 
-print("PREPARING ADAM")
-
-vectorizer = TfidfVectorizer(
-    stop_words="english",
-    ngram_range=(1,2),
-    max_features=100000,
-    min_df=2,
-    max_df=0.95,
-    sublinear_tf=True
-)
-
-
-
-X_train_nn = vectorizer.fit_transform(
-    X_train
-)
-
-X_val_nn = vectorizer.transform(
-    X_val
-)
-
-X_test_nn = vectorizer.transform(
-    X_test
-)
-
-
-
-def MakeData(X,y):
-
-    data=[]
-
-    for x,label in zip(
-        X.toarray(),
-        y
-    ):
-
-        data.append(
-            DataPoint(
-                x,
-                label
-            )
-        )
-
-    return data
-
-
-
-trainData = MakeData(
-    X_train_nn,
-    y_train
-)
-
-
-valData = MakeData(
-    X_val_nn,
-    y_val
-)
-
-
-testData = MakeData(
-    X_test_nn,
-    y_test
-)
-
-
-
-def Accuracy(network,data):
-
-    correct=0
-
-    for x in data:
-
-        prediction = network.Classify(
-            x.inputs
-        )
-
-        if prediction == x.expectedOutputs.index(1):
-            correct+=1
-
-
-    return correct/len(data)
-
-
-
-print("\nTraining Adam...")
-
-
-network = NeuralNetwork(
-[
-X_train_nn.shape[1],
-512,
-256,
-256,
-128,
-20
-]
-)
-
-network.layers[0].dropoutRate = 0.10
-network.layers[1].dropoutRate = 0.15
-network.layers[2].dropoutRate = 0.15
-network.layers[3].dropoutRate = 0.25
-
-history = []
-
-bestNetwork=None
-bestVal=0
-
-patience=20
-withoutImprovement=0
-
-
-epochs=300
-
-
-
-for epoch in range(epochs):
-
-
-    random.shuffle(trainData)
-
-
-    network.Learn(
-        trainData,
-        0.0002,
-        batchSize=256
-    )
-
-
-    trainAcc = Accuracy(
-        network,
-        trainData
-    )
-
-
-    valAcc = Accuracy(
-        network,
-        valData
-    )
-
-    trainCost = network.TotalCost(
-        trainData
-    )
-
-    valCost = network.TotalCost(
-        valData
-    )
-
-    history.append(
-    {
-        "epoch": epoch + 1,
-        "train_accuracy": trainAcc,
-        "validation_accuracy": valAcc,
-        "train_cross_entropy": trainCost,
-        "validation_cross_entropy": valCost
-    }
-)
-
-
-    print(
-        f"Epoch {epoch+1}: "
-        f"train={trainAcc:.4f} "
-        f"validation={valAcc:.4f} "
-        f"train_cross_entropy={trainCost:.4f} "
-        f"validation_cross_entropy={valCost:.4f}"
-    )
-
-
-
-    if valAcc > bestVal:
-
-        print(
-            "New best NN model"
-        )
-
-        bestVal=valAcc
-        bestNetwork=copy.deepcopy(network)
-
-        withoutImprovement=0
-
-
-    else:
-
-        withoutImprovement+=1
-
-
-
-    if withoutImprovement>=patience:
-
-        print(
-            "Early stopping"
-        )
-
-        break
-
-
-
-network=bestNetwork
-
-history_df = pd.DataFrame(
-    history
-)
-
-print("\nBEST NN RESULT")
-print(
-    f"Best validation accuracy: {bestVal:.4f}"
-)
-
-print(
-    f"Best validation error: {1-bestVal:.4f}"
-)
-
-print(
-    f"Vocabulary size: "
-    f"{len(vectorizer.vocabulary_)}"
-)
-
-print(
-    f"Network architecture: "
-    f"{X_train_nn.shape[1]} -> "
-    f"512 -> 256 -> 256 -> 128 -> 20"
-)
-
-history_df.to_csv(
-    f"logs/nn_history_{timestamp}.csv",
-    index=False
-)
-
-print(
-    f"NN history saved: "
-    f"logs/nn_history_{timestamp}.csv"
-)
-
-trained_models["Adam"]=network
-
-validation_scores["Adam"]=bestVal
 
 pd.DataFrame(
     model_summaries

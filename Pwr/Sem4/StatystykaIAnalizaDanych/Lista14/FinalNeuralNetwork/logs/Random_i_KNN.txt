@@ -1,0 +1,169 @@
+EXPERIMENT START
+20260624_063336
+
+Loading dataset...
+Samples: 18846
+Classes: 20
+
+Dataset split
+Train: 12060
+Validation: 3016
+Test: 3770
+
+Majority baseline: 0.0531
+DUMMY CLASSIFIER
+Validation accuracy: 0.0531
+CLASSICAL MODELS
+
+
+Random Forest
+
+
+Configurations: 24
+1/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+2/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+3/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+4/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+5/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+6/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+7/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+8/24 {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+9/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+10/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+11/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+12/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+13/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+14/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+15/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+16/24 {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+17/24 {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+18/24 {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+19/24 {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+20/24 {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+21/24 {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+22/24 {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+23/24 {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+24/24 {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+Fitting 5 folds for each of 24 candidates, totalling 120 fits
+
+CV RESULTS
+0.5993 (+/- 0.0101) {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+0.5983 (+/- 0.0078) {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+0.6051 (+/- 0.0094) {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+0.6039 (+/- 0.0090) {'classifier__max_depth': 20, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+0.6085 (+/- 0.0102) {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+0.6061 (+/- 0.0086) {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+0.6138 (+/- 0.0065) {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+0.6144 (+/- 0.0079) {'classifier__max_depth': 20, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+0.6274 (+/- 0.0034) {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+0.6288 (+/- 0.0117) {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+0.6313 (+/- 0.0057) {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+0.6357 (+/- 0.0095) {'classifier__max_depth': 50, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+0.6326 (+/- 0.0071) {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+0.6348 (+/- 0.0091) {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+0.6386 (+/- 0.0068) {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+0.6448 (+/- 0.0065) {'classifier__max_depth': 50, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+0.6392 (+/- 0.0074) {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+0.6566 (+/- 0.0092) {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+0.6449 (+/- 0.0029) {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+0.6625 (+/- 0.0069) {'classifier__max_depth': None, 'classifier__n_estimators': 200, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+0.6512 (+/- 0.0062) {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': None}
+0.6618 (+/- 0.0110) {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 50000, 'tfidf__stop_words': 'english'}
+0.6587 (+/- 0.0064) {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': None}
+0.6707 (+/- 0.0083) {'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+
+BEST PARAMS
+{'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}
+Validation accuracy: 0.6751
+Time: 316.95 sec
+
+
+KNN
+
+
+Configurations: 32
+1/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+2/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+3/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+4/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+5/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+6/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+7/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+8/32 {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+9/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+10/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+11/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+12/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+13/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+14/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+15/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+16/32 {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+17/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+18/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+19/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+20/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+21/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+22/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+23/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+24/32 {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+25/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+26/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+27/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+28/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+29/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+30/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+31/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+32/32 {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+Fitting 5 folds for each of 32 candidates, totalling 160 fits
+
+CV RESULTS
+0.1314 (+/- 0.0061) {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1165 (+/- 0.0071) {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1151 (+/- 0.0079) {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.1082 (+/- 0.0047) {'classifier__n_neighbors': 3, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1797 (+/- 0.0064) {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1590 (+/- 0.0085) {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1602 (+/- 0.0084) {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.1502 (+/- 0.0063) {'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1209 (+/- 0.0050) {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1074 (+/- 0.0062) {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1075 (+/- 0.0071) {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.0940 (+/- 0.0052) {'classifier__n_neighbors': 5, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1653 (+/- 0.0031) {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1464 (+/- 0.0077) {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1473 (+/- 0.0064) {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.1311 (+/- 0.0071) {'classifier__n_neighbors': 5, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1131 (+/- 0.0030) {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1012 (+/- 0.0047) {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1020 (+/- 0.0082) {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.0925 (+/- 0.0061) {'classifier__n_neighbors': 7, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1473 (+/- 0.0029) {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1326 (+/- 0.0058) {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1323 (+/- 0.0068) {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.1213 (+/- 0.0083) {'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1019 (+/- 0.0031) {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.0905 (+/- 0.0017) {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.0925 (+/- 0.0070) {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.0843 (+/- 0.0035) {'classifier__n_neighbors': 11, 'classifier__weights': 'uniform', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+0.1284 (+/- 0.0036) {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+0.1174 (+/- 0.0032) {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': 'english'}
+0.1179 (+/- 0.0090) {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': None}
+0.1087 (+/- 0.0061) {'classifier__n_neighbors': 11, 'classifier__weights': 'distance', 'tfidf__max_features': 30000, 'tfidf__stop_words': 'english'}
+
+BEST PARAMS
+{'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}
+Validation accuracy: 0.1873
+Time: 15.09 sec
+Model validation saved: logs/model_validation_20260624_063336.csv
+
+
+FINAL TEST
+
+Final ranking saved: logs/final_ranking_20260624_063336.csv
+Full log saved: logs/experiment_20260624_063336.txt
+
+FINAL RANKING
+
+Random Forest             0.6851
+KNN                       0.1732
+Dummy Majority            0.0531
