@@ -1,0 +1,18 @@
+#!/bin/bash
+export LC_ALL=C
+
+rev=${1:?podaj numer rewizji operacyjnej}
+url=${2:?podaj URL katalogu w repozytorium}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+svn export -q -r "$rev" "$url" "$tmp/tree"
+
+find "$tmp/tree" -type f -print0 |
+while IFS= read -r -d '' file; do
+    tr -s '[:space:]' '\n' < "$file" | grep -v '^$' | sort -u
+done |
+sort |
+uniq -c |
+sed -E 's/^[[:space:]]*([0-9]+)[[:space:]]+(.*)$/\2: \1/'

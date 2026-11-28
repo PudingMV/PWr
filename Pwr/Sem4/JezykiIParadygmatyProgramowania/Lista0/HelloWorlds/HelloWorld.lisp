@@ -1,1 +1,0 @@
-(print "Hello World! Cm Lisp")

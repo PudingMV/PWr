@@ -1,0 +1,22 @@
+Ten plik README utworzony, żeby studenci mogli umieszczać 
+tu opisy działania swoich podprogramów.
+
+
+Wywołanie programu:
+
+   program ARG
+
+Dla poszczególnych wartości ARG program działa następująco:
+
+         0 - wyświetla ogólny opis działania podprogramów;
+       999 - wczytuje liczbę i drukuje jej kwadrat;
+       283942 - wczytuje liczbę i drukuje wszystkie jej dzielniki.
+
+
+
+Dodatkowo, po zreintegrowaniu swojej gałęzi do trunk-a student ma utworzyć 
+w katalogu: 
+
+^/app_1/tags
+
+własnego taga tej wersji o nazwie: v_<nr_indeksu>

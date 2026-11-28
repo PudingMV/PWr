@@ -1,0 +1,267 @@
+V "GNAT Lib v13"
+M P W=b
+P SS ZX
+
+RN
+RV SIMPLE_BARRIERS
+RV NO_DELAY
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTION_PROPAGATION
+RV NO_EXCEPTIONS
+RV NO_FIXED_POINT
+RV NO_FLOATING_POINT
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_LOCAL_PROTECTED_OBJECTS
+RV NO_NESTED_FINALIZATION
+RV NO_PROTECTED_TYPES
+RV NO_RELATIVE_DELAY
+RV NO_SECONDARY_STACK
+RV NO_SELECT_STATEMENTS
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_TASK_HIERARCHY
+RV NO_TASKING
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLICIT_LOOPS
+RV MAX_PROTECTED_ENTRIES=1
+RV MAX_TASK_ENTRIES=1
+RV MAX_TASKS=1+
+RV MAX_ENTRY_QUEUE_LENGTH=1+
+
+U travelers%b		travelers.adb		4df95879 NE OO SU
+W ada%s			ada.ads			ada.ali
+Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
+W ada.characters%s	a-charac.ads		a-charac.ali
+W ada.characters.handling%s  a-chahan.adb	a-chahan.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.numerics%s	a-numeri.ads		a-numeri.ali
+W ada.numerics.float_random%s  a-nuflra.adb	a-nuflra.ali
+W ada.real_time%s	a-reatim.adb		a-reatim.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z interfaces%s		interfac.ads		interfac.ali
+W random_seeds%s	random_seeds.adb	random_seeds.ali
+Z system%s		system.ads		system.ali
+Z system.arith_64%s	s-arit64.adb		s-arit64.ali
+Z system.concat_6%s	s-conca6.adb		s-conca6.ali
+Z system.concat_9%s	s-conca9.adb		s-conca9.ali
+Z system.fat_flt%s	s-fatflt.ads		s-fatflt.ali
+Z system.img_fixed_64%s	s-imfi64.ads		s-imfi64.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.parameters%s	s-parame.adb		s-parame.ali
+Z system.secondary_stack%s  s-secsta.adb	s-secsta.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.task_info%s	s-tasinf.adb		s-tasinf.ali
+Z system.tasking%s	s-taskin.adb		s-taskin.ali
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+Z system.tasking.protected_objects.entries%s  s-tpoben.adb  s-tpoben.ali
+Z system.tasking.protected_objects.operations%s  s-tpobop.adb  s-tpobop.ali
+Z system.tasking.rendezvous%s  s-tasren.adb	s-tasren.ali
+Z system.tasking.stages%s  s-tassta.adb		s-tassta.ali
+
+D ada.ads		20240521074738 76789da1 ada%s
+D a-assert.ads		20240521074737 ba465f5c ada.assertions%s
+D a-calend.ads		20251218205951 e6961b4c ada.calendar%s
+D a-caldel.ads		20240521074737 9f20b83d ada.calendar.delays%s
+D a-charac.ads		20240521074737 2d3ec45b ada.characters%s
+D a-chahan.ads		20240521074737 278246c0 ada.characters.handling%s
+D a-chlat1.ads		20240521074737 e0d72e76 ada.characters.latin_1%s
+D a-except.ads		20240521074738 2a7d8d70 ada.exceptions%s
+D a-finali.ads		20240521074738 bf4f806b ada.finalization%s
+D a-ioexce.ads		20240521074738 40018c65 ada.io_exceptions%s
+D a-numeri.ads		20240521074738 84bea7a3 ada.numerics%s
+D a-nubinu.ads		20240521074738 93f1f3d1 ada.numerics.big_numbers%s
+D a-nbnbig.ads		20240521074738 711e0174 ada.numerics.big_numbers.big_integers_ghost%s
+D a-nuflra.ads		20240521074738 4056ab7a ada.numerics.float_random%s
+D a-reatim.ads		20240521074737 b89a10c3 ada.real_time%s
+D a-stream.ads		20240521074738 119b8fb3 ada.streams%s
+D a-string.ads		20240521074738 90ac6797 ada.strings%s
+D a-sttebu.ads		20240521074738 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20240521074738 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20240521074738 9eaa38c6 ada.tags%s
+D a-textio.ads		20240521074738 5c2c6153 ada.text_io%s
+D a-unccon.ads		20240521074738 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20240521074738 15f799c2 interfaces%s
+D i-c.ads		20240521074738 5c5a6c17 interfaces.c%s
+D i-cstrea.ads		20240521074738 e53d8b8e interfaces.c_streams%s
+D random_seeds.ads	20250309133753 1abf73f6 random_seeds%s
+D system.ads		20240521074738 426dafb8 system%s
+D s-atacco.ads		20240521074738 903317eb system.address_to_access_conversions%s
+D s-arit64.ads		20240521074738 90488c35 system.arith_64%s
+D s-assert.ads		20240521074738 9c4520c7 system.assertions%s
+D s-c_time.ads		20251218205951 535885c5 system.c_time%s
+D s-casuti.ads		20240521074738 cf13d755 system.case_util%s
+D s-conca6.ads		20240521074738 8252f108 system.concat_6%s
+D s-conca9.ads		20240521074738 54efc86b system.concat_9%s
+D s-crtl.ads		20240521074738 8a0692f8 system.crtl%s
+D s-exctab.ads		20240521074738 91bef6ef system.exception_table%s
+D s-fatflt.ads		20240521074738 11beb392 system.fat_flt%s
+D s-fatgen.ads		20240521074738 d28c6cfe system.fat_gen%s
+D s-ficobl.ads		20240521074738 dc5161d4 system.file_control_block%s
+D s-finroo.ads		20240521074738 4ff27390 system.finalization_root%s
+D s-imagef.ads		20240521074738 2a557a85 system.image_f%s
+D s-imagei.ads		20240521074738 c707dfd0 system.image_i%s
+D s-imfi64.ads		20240521074738 c2808cae system.img_fixed_64%s
+D s-imgint.ads		20240521074738 d4a52a9b system.img_int%s
+D s-linux.ads		20251218205951 96312dab system.linux%s
+D s-multip.ads		20240521074738 38ac9f73 system.multiprocessors%s
+D s-oscons.ads		20251218205951 ece202eb system.os_constants%s
+D s-osinte.ads		20251218205951 a8f58951 system.os_interface%s
+D s-parame.ads		20251218205951 1f39ba92 system.parameters%s
+D s-putima.ads		20240521074738 17291fe4 system.put_images%s
+D s-rannum.ads		20240521074738 95815eca system.random_numbers%s
+D s-secsta.ads		20240521074738 578279f5 system.secondary_stack%s
+D s-soflin.ads		20240521074738 df77073e system.soft_links%s
+D s-stache.ads		20240521074738 0b81c1fe system.stack_checking%s
+D s-stausa.ads		20240521074738 5be75682 system.stack_usage%s
+D s-stalib.ads		20240521074738 1c9580f6 system.standard_library%s
+D s-stoele.ads		20240521074738 ab5468e4 system.storage_elements%s
+D s-stoele.adb		20240521074738 8f5a9db6 system.storage_elements%b
+D s-tasinf.ads		20240521074737 528dde74 system.task_info%s
+D s-taspri.ads		20240521074737 4ec891e7 system.task_primitives%s
+D s-taprop.ads		20240521074737 6eefbe12 system.task_primitives.operations%s
+D s-taskin.ads		20240521074737 0ec7ab0b system.tasking%s
+D s-taprob.ads		20240521074737 acd6094d system.tasking.protected_objects%s
+D s-tpoben.ads		20240521074737 60ad3dae system.tasking.protected_objects.entries%s
+D s-tpobop.ads		20240521074737 5f548bb3 system.tasking.protected_objects.operations%s
+D s-tasren.ads		20240521074737 a67a9949 system.tasking.rendezvous%s
+D s-tassta.ads		20240521074737 cca55c94 system.tasking.stages%s
+D s-traent.ads		20240521074738 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		20240521074738 fa2a7f59 system.unsigned_types%s
+D s-valint.ads		20240521074738 1f610d7a system.val_int%s
+D s-valuns.ads		20240521074738 e8a1f424 system.val_uns%s
+D s-valuti.ads		20240521074738 fcd603d8 system.val_util%s
+D s-valuei.ads		20240521074738 11081e09 system.value_i%s
+D s-vaispe.ads		20240521074738 44130d39 system.value_i_spec%s
+D s-valueu.ads		20240521074738 18770347 system.value_u%s
+D s-vauspe.ads		20240521074738 a67b2f28 system.value_u_spec%s
+D s-wchcon.ads		20240521074738 d9032363 system.wch_con%s
+D s-widuns.ads		20240521074738 866a5800 system.wid_uns%s
+D s-widthu.ads		20240521074738 b32f15e2 system.width_u%s
+D travelers.adb		20261108174159 d424b7a5 travelers%b
+G a e
+G c Z b b [travelers standard 7 11 none]
+G r c none [travelers standard 7 11 none] [make_seeds random_seeds 6 13 none]
+X 1 ada.ads
+16K9*Ada 20e8 80|1r6 1r23 2r6 2r37 4r6 4r25 5r6 5r35
+X 5 a-charac.ads
+16K13*Characters 18e19 80|5r10 5r39
+X 6 a-chahan.ads
+43K24*Handling 455e28 80|5w21 5r50
+210V13*To_Lower{character} 80|175s28
+X 11 a-numeri.ads
+16K13*Numerics 35e17 80|2r10 2r41
+X 14 a-nuflra.ads
+41K22*Float_Random 74e30 80|2w19 2r50
+47R9*Generator<51|65R9> 80|135r9
+49F12*Uniformly_Distributed{float}
+51V13*Random{49F12}<51|73p13> 80|190s42 192s46 197s71 205s60
+54U14*Reset<51|109p14> 80|182s7
+X 15 a-reatim.ads
+39K13*Real_Time 186e18 80|4w10 4r29
+50O9*Time<duration> 80|20r16
+55O9*Time_Span<duration>
+62V13*Clock{50O9} 80|20s24 195s33 217s33 222s33
+72V14*"-"{55O9} 80|195s39 217s39 222s39
+111V13*To_Duration{duration} 80|195s21 217s21 222s21
+X 21 a-textio.ads
+58K13*Text_IO 787e16 80|1w10 1r27
+566U14*Put_Line 80|93s5 232s3
+X 23 interfac.ads
+56I9*Integer_64<long_long_integer>
+X 26 random_seeds.ads
+3K9*Random_Seeds 7e17 80|3w6 3r24
+5A9*Seed_Array_Type(integer)<integer> 80|22r11
+6V13*Make_Seeds{5A9} 80|22s50
+X 29 s-arit64.ads
+59I12*Int64{23|56I9}
+92V13*Multiply_With_Ovflo_Check64{59I12} 96i<c,__gnat_mulv64>22
+X 55 s-stausa.ads
+207U14*Initialize 208i<c,__gnat_stack_usage_initialize>22
+272U14*Output_Results 276i<c,__gnat_stack_usage_output_results>22
+X 80 travelers.adb
+7U11*Travelers 7b11 248l5 248t14
+9i3 Nr_Of_Travelers{integer} 22r30 22r61 50r46 115r19 229r29 234r22
+11i3 Min_Steps{integer} 197r22 197r60
+12i3 Max_Steps{integer} 84r39 197r48
+14o3 Min_Delay{duration} 205r13 205r38
+15o3 Max_Delay{duration} 50r34 205r26
+17i3 Board_Width{integer} 25r27 41r42 46r34 46r56 72r11 235r22
+18i3 Board_Height{integer} 26r27 31r42 36r34 36r57 72r33 236r22
+20o3 Start_Time{15|50O9} 195r41 217r41 222r41
+22a3 Seeds{26|5A9} 240r30
+24R8 Position_Type 27e13 29r41 34r39 39r42 44r41 79r15 125r15 153r42 164r32
+. 208r18
+25i5 X{integer} 41m14 41r30 46m14 46r30 96r39 165r54 169r22 186m29
+26i5 Y{integer} 31m14 31r30 36m14 36r30 97r39 166r54 169r32 186m38
+29U13 Move_Down 29b13 29=24 32l7 32t16 158s19
+29r24 Position{24R8} 31m5 31r21
+34U13 Move_Up 34b13 34=22 37l7 37t14 157s19
+34r22 Position{24R8} 36m5 36r21
+39U13 Move_Right 39b13 39=25 42l7 42t17 160s24
+39r25 Position{24R8} 41m5 41r21
+44U13 Move_Left 44b13 44=24 47l7 47t16 159s19
+44r24 Position{24R8} 46m5 46r21
+49i3 timeoutModerator{integer} 50r64
+50o3 Timeout{duration} 174r15
+52W18 Cell_Type 56E5 57l7 57e16 59b18 69l7 69t16 72r54
+53Y11 Enter 60b11 63l9 63t14 169s35 187s21
+54U15 Leave 65b15 68l9 68t14 170s31
+56b5 Occupied{boolean} 60r26 62r7 67r7
+71A8 Cell_Array_Type(52W18)<integer><integer> 74r11
+74a3 Board{71A8} 169r9 170r9 187r7
+76R8 Trace_Type 81e13 84r57 91r34
+77o5 Time_Stamp{duration} 94r31 146m11
+78i5 Id{integer} 95r30 147m11
+79r5 Position{24R8} 96r30 97r30 148m11
+80e5 Symbol{character} 98r22 149m11
+84A8 Trace_Array_type(76R8)<integer> 88r18
+86R8 Traces_Sequence_Type 89e13 102r36 110r28 116r31 139r13
+87i5 Last{integer} 104r26 144m14 144r29 145r34
+88a5 Trace_Array{84A8} 105r27 145m14
+91U13 Print_Trace 91b13 91>26 100l7 100t18 105s7
+91r26 Trace{76R8} 94r25 95r24 96r24 97r24 98r16
+102U13 Print_Traces 102b13 102>27 107l7 107t19 117s9
+102r27 Traces{86R8} 104r19 105r20
+104i9 I{integer} 105r40
+109t8 Printer 113b13 120l7 120t14 226r5
+110Y11 Report 110>19 116b14 118l11 118t17 226s13
+110r19 Traces{86R8} 117r23
+115i9 I{integer}
+116r22 Traces{86R8}
+122R8 Traveler_Type 126e13 136r16
+123i5 Id{integer} 147r26 183m16
+124e5 Symbol{character} 149r30 175m18 175r46 184m16
+125r5 Position{24R8} 148r32 155r26 165r45 166r45 171m18 186m16
+128T13 Traveler_Task_Type 131l7 131e25 133b13 227l7 227t25 229r51
+129Y11 Init 129>16 129>29 129>44 181b12 198l9 198t13 240s21
+129i16 Id{integer} 183r22 186r34 186r43 187r13 187r17 189r10
+129i29 Seed{integer} 182r16
+129e44 Symbol{character} 184r26
+130Y11 Start 200b12 202l9 202t14 245s21
+134b5 Stuck{boolean} 212m11 221r8
+135r5 G{14|47R9} 182r13 190r49 192r53 197r78 205r67
+136r5 Traveler{122R8} 147r17 148r23 149r21 155r17 165r36 166r36 171m9 175m9
+. 175r37 183m7 184m7 186m7
+137o5 Time_Stamp{duration} 146r25 195m7 217m7 222m7
+138i5 Nr_of_Steps{integer} 197m7 204r22
+139r5 Traces{86R8} 144m7 144r22 145m7 145r27 226r20
+140i5 Dir{integer} 156r12 190m9 192m9
+142U15 Store_Trace 142b15 151l9 151t20 196s7 218s7 223s7
+153U15 Choose_Target 153b15 153<29 162l9 162t22 210s9
+153r29 Target{24R8} 155m7 157m27 158m29 159m29 160m35
+164V14 Try_Move{boolean} 164b14 164>23 178l9 178t17 211s16
+164r23 Target{24R8} 169r15 169r25 171r30
+165i7 From_X{integer} 170r15
+166i7 From_Y{integer} 170r23
+181i17 Id{integer}
+181i30 Seed{integer}
+181e45 Symbol{character}
+204i9 Step{integer}
+208r9 Target{24R8} 210m23 211r25
+229a3 Travel_Tasks(128T13) 239r12 240r5 244r12 245r5
+230e3 Symbol{character} 240r42 241m5 241r31
+239i7 I{integer} 240r18 240r27 240r36
+244i7 I{integer} 245r18
+

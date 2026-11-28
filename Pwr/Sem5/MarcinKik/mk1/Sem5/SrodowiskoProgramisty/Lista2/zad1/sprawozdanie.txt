@@ -1,0 +1,266 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+# Lista 2, zadanie 1 — dwie kopie robocze, konflikt, postpone, reczne rozwiazanie
+export REPO='https://repo.cs.pwr.edu.pl/283981-dir/mk1'
+export SVNUSER='283981'
+export URL="$REPO/Sem5/SrodowiskoProgramisty/Lista2/zad1"
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn checkout --username "$SVNUSER" "$URL" /tmp/zad1-a
+ls /tmp/zad1-a
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Checked out revision 21.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn checkout --username "$SVNUSER" "$URL" /tmp/zad1-b
+ls /tmp/zad1-b
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Checked out revision 21.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # kopia A: dodanie malego pliku
+cd /tmp/zad1-a
+pwd
+echo 'wersja poczatkowa' > notatka.txt
+/tmp/zad1-a
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ svn add notatka.txt
+A         notatka.txt
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ svn status
+A       notatka.txt
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ svn commit --username "$SVNUSER" -m "zad1: dodanie notatka.txt"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         notatka.txt
+Transmitting file data .done
+Committing transaction...
+Committed revision 22.
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ ls -la
+cat notatka.txt
+total 16
+drwxr-xr-x 3 stasienk stasienk 4096 Nov  6 12:31 .
+drwxrwxrwt 9 root     root     4096 Nov  6 12:31 ..
+drwxr-xr-x 4 stasienk stasienk 4096 Nov  6 12:31 .svn
+-rw-r--r-- 1 stasienk stasienk   18 Nov  6 12:31 notatka.txt
+wersja poczatkowa
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ # kopia B: update — ten sam plik z repozytorium
+cd /tmp/zad1-b
+pwd
+/tmp/zad1-b
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn update --username "$SVNUSER"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    notatka.txt
+Updated to revision 22.
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ ls -la
+cat notatka.txt
+svn status
+total 16
+drwxr-xr-x 3 stasienk stasienk 4096 Nov  6 12:32 .
+drwxrwxrwt 9 root     root     4096 Nov  6 12:31 ..
+drwxr-xr-x 4 stasienk stasienk 4096 Nov  6 12:31 .svn
+-rw-r--r-- 1 stasienk stasienk   18 Nov  6 12:32 notatka.txt
+wersja poczatkowa
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ # kopia A: inna tresc i commit
+cd /tmp/zad1-a
+pwd
+echo 'zmiana z kopii A' > notatka.txt
+cat notatka.txt
+/tmp/zad1-a
+zmiana z kopii A
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ svn commit --username "$SVNUSER" -m "zad1: zmiana w kopii A"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        notatka.txt
+Transmitting file data .done
+Committing transaction...
+Committed revision 23.
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-a 
+$ # kopia B: zmiana bez update — commit MA sie nie udac (out of date)
+cd /tmp/zad1-b
+pwd
+echo 'zmiana z kopii B' > notatka.txt
+cat notatka.txt
+/tmp/zad1-b
+zmiana z kopii B
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn status
+M       notatka.txt
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn commit --username "$SVNUSER" -m "zad1: to ma sie nie udac"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        notatka.txt
+Transmitting file data .svn: E155011: Commit failed (details follow):
+svn: E155011: File '/tmp/zad1-b/notatka.txt' is out of date
+svn: E170004: While preparing '/tmp/zad1-b/notatka.txt' for commit
+svn: E170004: File '/Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt' is out of date
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ # konflikt, opcja postpone — zostaja pliki pomocnicze
+pwd
+svn update --accept postpone --username "$SVNUSER"
+/tmp/zad1-b
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+C    notatka.txt
+Updated to revision 23.
+Summary of conflicts:
+  Text conflicts: 1
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ ls -la
+cat notatka.txt
+cat notatka.txt.mine
+total 28
+drwxr-xr-x 3 stasienk stasienk 4096 Nov  6 12:34 .
+drwxrwxrwt 9 root     root     4096 Nov  6 12:31 ..
+drwxr-xr-x 4 stasienk stasienk 4096 Nov  6 12:31 .svn
+-rw-r--r-- 1 stasienk stasienk  100 Nov  6 12:34 notatka.txt
+-rw-r--r-- 1 stasienk stasienk   17 Nov  6 12:34 notatka.txt.mine
+-rw-r--r-- 1 stasienk stasienk   18 Nov  6 12:34 notatka.txt.r22
+-rw-r--r-- 1 stasienk stasienk   17 Nov  6 12:34 notatka.txt.r23
+<<<<<<< .mine
+zmiana z kopii B
+||||||| .r22
+wersja poczatkowa
+=======
+zmiana z kopii A
+>>>>>>> .r23
+zmiana z kopii B
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ for f in notatka.txt.r*; do cat "$f"; done
+wersja poczatkowa
+zmiana z kopii A
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ # reczne rozwiazanie: obie linie, bez znacznikow
+printf '%s\n' 'zmiana z kopii A' 'zmiana z kopii B' > notatka.txt
+cat notatka.txt
+zmiana z kopii A
+zmiana z kopii B
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn resolve --accept working notatka.txt
+Merge conflicts in 'notatka.txt' marked as resolved.
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ ls -la
+svn status
+total 16
+drwxr-xr-x 3 stasienk stasienk 4096 Nov  6 12:35 .
+drwxrwxrwt 9 root     root     4096 Nov  6 12:31 ..
+drwxr-xr-x 4 stasienk stasienk 4096 Nov  6 12:31 .svn
+-rw-r--r-- 1 stasienk stasienk   34 Nov  6 12:35 notatka.txt
+M       notatka.txt
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn commit --username "$SVNUSER" -m "zad1: reczne rozwiazanie konfliktu"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        notatka.txt
+Transmitting file data .done
+Committing transaction...
+Committed revision 24.
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn log -v .
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad1'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ svn log -v .
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r23 | 283981 | 2026-11-06 12:33:38 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   M /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: zmiana w kopii A
+------------------------------------------------------------------------
+r22 | 283981 | 2026-11-06 12:32:22 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: dodanie notatka.txt
+------------------------------------------------------------------------
+r21 | 283981 | 2026-11-06 12:30:35 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: usuniecie notatka.txt przed demonstracja
+------------------------------------------------------------------------
+r20 | 283981 | 2026-11-06 12:28:58 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: dodanie notatka.txt
+------------------------------------------------------------------------
+r19 | 283981 | 2026-11-06 12:24:49 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: usuniecie notatka.txt przed demonstracja
+------------------------------------------------------------------------
+r18 | 283981 | 2026-11-06 12:11:20 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   M /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: zmiana w kopii A
+------------------------------------------------------------------------
+r17 | 283981 | 2026-11-06 12:10:51 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad1/notatka.txt
+
+zad1: dodanie notatka.txt
+------------------------------------------------------------------------
+r12 | 283981 | 2026-11-06 12:00:55 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Lista1
+   D /Lista2
+   D /Lista3
+   D /Lista4
+   D /ProgramowanieWspolbiezne
+   A /Sem4
+   A /Sem4/Lista1 (from /Lista1:11)
+   A /Sem4/Lista2 (from /Lista2:11)
+   A /Sem4/Lista3 (from /Lista3:11)
+   A /Sem4/Lista4 (from /Lista4:11)
+   A /Sem5
+   A /Sem5/ProgramowanieWspolbiezne (from /ProgramowanieWspolbiezne:11)
+   A /Sem5/SrodowiskoProgramisty (from /SrodowiskoProgramisty:11)
+   D /SrodowiskoProgramisty
+
+Porzadek: Lista1-4 -> Sem4, SP i PW -> Sem5
+------------------------------------------------------------------------
+r11 | 283981 | 2026-11-06 11:53:29 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /SrodowiskoProgramisty/Lista2
+   A /SrodowiskoProgramisty/Lista2/zad1
+   A /SrodowiskoProgramisty/Lista2/zad2
+   A /SrodowiskoProgramisty/Lista2/zad3
+   A /SrodowiskoProgramisty/Lista2/zad4
+   A /SrodowiskoProgramisty/Lista2/zad5
+   A /SrodowiskoProgramisty/Lista2/zad6
+   A /SrodowiskoProgramisty/Lista2/zad7
+
+Lista 2: katalogi zadan
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:/tmp/zad1-b 
+$ tmux capture-pane -p -S'-' -E'-' -J > /tmp/l2z1.log                                                               
+less /tmp/l2z1.log
+

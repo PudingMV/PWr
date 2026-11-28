@@ -1,0 +1,618 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+# Lista 2, zadanie 2 — sparse directories (depth)
+
+export REPO='https://repo.cs.pwr.edu.pl/283981-dir/mk1'
+export SVNUSER='283981'
+export BASE='/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1'
+export URL="$REPO/Sem5/SrodowiskoProgramisty/Lista2/zad2"
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # drzewo testowe z listy 1
+cd "$BASE"
+rm -rf /tmp/l1-a
+svn export -q https://repo.cs.pwr.edu.pl/info/SP/l1/a/ /tmp/l1-a
+tree /tmp/l1-a
+/tmp/l1-a
+├── a
+│   └── b
+│       └── aab
+├── aa
+│   └── b
+│       └── aaab
+├── aaa
+│   └── b
+│       └── aaaab
+├── aab
+│   └── b
+│       └── aaabb
+├── ab
+│   └── b
+│       └── aabb
+├── aba
+│   └── b
+│       └── aabab
+├── abb
+│   └── b
+│       └── aabbb
+├── b
+│   ├── ab
+│   └── b
+│       └── abb
+├── ba
+│   └── b
+│       └── abab
+├── baa
+│   └── b
+│       └── abaab
+├── bab
+│   └── b
+│       └── ababb
+├── bb
+│   └── b
+│       └── abbb
+├── bba
+│   └── b
+│       └── abbab
+└── bbb
+    └── b
+        └── abbbb
+
+29 directories, 15 files
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # wrzucenie drzewa do repozytorium: zad2/dane/a
+mkdir -p Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+cp -a /tmp/l1-a Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a
+svn add Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+svn status Sem5/SrodowiskoProgramisty/Lista2/zad2
+svn commit --username "$SVNUSER" -m "zad2: przykladowe drzewo katalogow"
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b/aaabb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b/aabab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b/abaab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b/abbb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b/ababb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b/aabbb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b/abbab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b/abbbb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b/aab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b/abb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/ab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b/aaab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b/aabb
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b/abab
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b
+A         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b/aaaab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b/aab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b/aaab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b/aaaab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b/aaabb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b/aabb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b/aabab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b/aabbb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/ab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b/abb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b/abab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b/abaab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b/ababb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b/abbb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b/abbab
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b
+A       Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b/abbbb
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Commit failed (details follow):
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad2'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn commit --username "$SVNUSER" -m "zad2: przykladowe drzewo katalogow"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b/aab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b/aaab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b/aaaab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b/aaabb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b/aabb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b/aabab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b/aabbb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/ab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b/abb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b/abab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b/abaab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b/ababb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b/abbb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b/abbab
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b/abbbb
+Transmitting file data ...............done
+Committing transaction...
+Committed revision 28.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # kopia robocza katalogu dane/a — tu leza rodzenstwa a, aa, b, ...
+rm -rf /tmp/sparse
+svn checkout --depth empty --username "$SVNUSER" "$URL/dane/a" /tmp/sparse
+cd /tmp/sparse
+pwd
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Checked out revision 28.
+/tmp/sparse
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # depth empty — sam katalog, bez dzieci
+svn info --show-item depth .
+tree
+empty
+.
+
+0 directories, 0 files
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # depth files — pliki w tym katalogu; tu sa tylko podkatalogi, wiec widok sie nie zmienia
+svn update --set-depth files --username "$SVNUSER"
+svn info --show-item depth .
+tree
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 28.
+files
+.
+
+0 directories, 0 files
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # depth immediates — jeden poziom pustych podkatalogow
+svn update --set-depth immediates --username "$SVNUSER"
+svn info --show-item depth .
+svn info --show-item depth a
+svn info --show-item depth aa
+tree
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    a
+A    aa
+A    aaa
+A    aab
+A    ab
+A    aba
+A    abb
+A    b
+A    ba
+A    baa
+A    bab
+A    bb
+A    bba
+A    bbb
+Updated to revision 28.
+immediates
+empty
+empty
+.
+├── a
+├── aa
+├── aaa
+├── aab
+├── ab
+├── aba
+├── abb
+├── b
+├── ba
+├── baa
+├── bab
+├── bb
+├── bba
+└── bbb
+
+15 directories, 0 files
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # infinity tylko na wybranych galeziach a oraz b
+svn update --set-depth infinity a --username "$SVNUSER"
+svn update --set-depth infinity b --username "$SVNUSER"
+svn info --show-item depth a
+svn info --show-item depth b
+svn info --show-item depth aa
+tree
+Updating 'a':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    a/b
+A    a/b/aab
+Updated to revision 28.
+Updating 'b':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    b/b
+A    b/ab
+A    b/b/abb
+Updated to revision 28.
+infinity
+infinity
+empty
+.
+├── a
+│   └── b
+│       └── aab
+├── aa
+├── aaa
+├── aab
+├── ab
+├── aba
+├── abb
+├── b
+│   ├── ab
+│   └── b
+│       └── abb
+├── ba
+├── baa
+├── bab
+├── bb
+├── bba
+└── bbb
+
+17 directories, 3 files
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # exclude — aa znika z tej kopii, w repozytorium zostaje
+svn update --set-depth exclude aa --username "$SVNUSER"
+tree
+svn info --show-item depth aa
+D    aa
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+.
+├── a
+│   └── b
+│       └── aab
+├── aaa
+├── aab
+├── ab
+├── aba
+├── abb
+├── b
+│   ├── ab
+│   └── b
+│       └── abb
+├── ba
+├── baa
+├── bab
+├── bb
+├── bba
+└── bbb
+
+16 directories, 3 files
+exclude
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # przywrocenie calej galezi
+svn update --set-depth infinity --username "$SVNUSER"
+svn info --show-item depth .
+tree
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    aaa/b
+A    ab/b
+A    ba/b
+A    aab/b
+A    aba/b
+A    baa/b
+A    bb/b
+A    abb/b
+A    bab/b
+A    bba/b
+A    bbb/b
+A    aa
+A    aa/b
+A    aaa/b/aaaab
+A    ab/b/aabb
+A    ba/b/abab
+A    aab/b/aaabb
+A    aba/b/aabab
+A    baa/b/abaab
+A    bb/b/abbb
+A    abb/b/aabbb
+A    bab/b/ababb
+A    bba/b/abbab
+A    bbb/b/abbbb
+A    aa/b/aaab
+Updated to revision 28.
+infinity
+.
+├── a
+│   └── b
+│       └── aab
+├── aa
+│   └── b
+│       └── aaab
+├── aaa
+│   └── b
+│       └── aaaab
+├── aab
+│   └── b
+│       └── aaabb
+├── ab
+│   └── b
+│       └── aabb
+├── aba
+│   └── b
+│       └── aabab
+├── abb
+│   └── b
+│       └── aabbb
+├── b
+│   ├── ab
+│   └── b
+│       └── abb
+├── ba
+│   └── b
+│       └── abab
+├── baa
+│   └── b
+│       └── abaab
+├── bab
+│   └── b
+│       └── ababb
+├── bb
+│   └── b
+│       └── abbb
+├── bba
+│   └── b
+│       └── abbab
+└── bbb
+    └── b
+        └── abbbb
+
+29 directories, 15 files
+stasienk@wsl2-u24.04-nokia:/tmp/sparse 
+$ # slad w repozytorium
+cd "$BASE/Sem5/SrodowiskoProgramisty/Lista2/zad2"
+svn update --username "$SVNUSER"
+svn log -v .
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 28.
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad2'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad2 (master >)
+$ svn log -v .
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r28 | 283981 | 2026-11-06 12:59:51 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b/aab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b/aaab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b/aaaab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b/aaabb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b/aabb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b/aabab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b/aabbb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/ab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b/abb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b/abab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b/abaab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b/ababb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b/abbb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b/abbab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b/abbbb
+
+zad2: przykladowe drzewo katalogow
+------------------------------------------------------------------------
+r27 | 283981 | 2026-11-06 12:58:35 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+
+zad2: usuniecie dane przed ponowna demonstracja
+------------------------------------------------------------------------
+r26 | 283981 | 2026-11-06 12:46:33 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/a/b/aab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aa/b/aaab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aaa/b/aaaab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aab/b/aaabb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ab/b/aabb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/aba/b/aabab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/abb/b/aabbb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/ab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/b/b/abb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/ba/b/abab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/baa/b/abaab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bab/b/ababb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bb/b/abbb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bba/b/abbab
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad2/dane/a/bbb/b/abbbb
+
+zad2: przykladowe drzewo katalogow
+------------------------------------------------------------------------
+r12 | 283981 | 2026-11-06 12:00:55 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Lista1
+   D /Lista2
+   D /Lista3
+   D /Lista4
+   D /ProgramowanieWspolbiezne
+   A /Sem4
+   A /Sem4/Lista1 (from /Lista1:11)
+   A /Sem4/Lista2 (from /Lista2:11)
+   A /Sem4/Lista3 (from /Lista3:11)
+   A /Sem4/Lista4 (from /Lista4:11)
+   A /Sem5
+   A /Sem5/ProgramowanieWspolbiezne (from /ProgramowanieWspolbiezne:11)
+   A /Sem5/SrodowiskoProgramisty (from /SrodowiskoProgramisty:11)
+   D /SrodowiskoProgramisty
+
+Porzadek: Lista1-4 -> Sem4, SP i PW -> Sem5
+------------------------------------------------------------------------
+r11 | 283981 | 2026-11-06 11:53:29 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /SrodowiskoProgramisty/Lista2
+   A /SrodowiskoProgramisty/Lista2/zad1
+   A /SrodowiskoProgramisty/Lista2/zad2
+   A /SrodowiskoProgramisty/Lista2/zad3
+   A /SrodowiskoProgramisty/Lista2/zad4
+   A /SrodowiskoProgramisty/Lista2/zad5
+   A /SrodowiskoProgramisty/Lista2/zad6
+   A /SrodowiskoProgramisty/Lista2/zad7
+
+Lista 2: katalogi zadan
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad2 (master >)
+$ tmux capture-pane -p -S'-' -E'-' -J > /tmp/l2z2.log
+

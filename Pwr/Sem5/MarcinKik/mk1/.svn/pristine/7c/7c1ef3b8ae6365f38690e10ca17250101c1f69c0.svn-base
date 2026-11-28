@@ -1,0 +1,221 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+# Lista 2, zadanie 7 — svn:mime-type text/plain;charset=utf-8
+
+export REPO='https://repo.cs.pwr.edu.pl/283981-dir/mk1'
+export SVNUSER='283981'
+export BASE='/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1'
+
+cd "$BASE/Sem5/SrodowiskoProgramisty/Lista2/zad7"
+svn update --username "$SVNUSER"
+ls -l set-mime.sh
+svn proplist -v set-mime.sh
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 54.
+-rwxr-xr-x 1 stasienk stasienk 611 Nov  6 14:46 set-mime.sh
+Properties on 'set-mime.sh':
+  svn:executable
+    *
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ # sprawozdania i skrypty
+./set-mime.sh "$REPO/Sem5/SrodowiskoProgramisty/Lista1" '*.txt'
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ustawiam svn:mime-type: ./sprawozdanie.txt
+property 'svn:mime-type' set on 'sprawozdanie.txt'
+ M      sprawozdanie.txt
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        sprawozdanie.txt
+Committing transaction...
+Committed revision 55.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ ./set-mime.sh "$REPO/Sem5/SrodowiskoProgramisty/Lista1" '*.sh'
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ustawiam svn:mime-type: ./l1z6.sh
+property 'svn:mime-type' set on 'l1z6.sh'
+ustawiam svn:mime-type: ./l1z1.sh
+property 'svn:mime-type' set on 'l1z1.sh'
+ustawiam svn:mime-type: ./l1z3.sh
+property 'svn:mime-type' set on 'l1z3.sh'
+ustawiam svn:mime-type: ./l1z5.sh
+property 'svn:mime-type' set on 'l1z5.sh'
+ustawiam svn:mime-type: ./l1z2.sh
+property 'svn:mime-type' set on 'l1z2.sh'
+ustawiam svn:mime-type: ./l1z4.sh
+property 'svn:mime-type' set on 'l1z4.sh'
+ M      l1z1.sh
+ M      l1z2.sh
+ M      l1z3.sh
+ M      l1z4.sh
+ M      l1z5.sh
+ M      l1z6.sh
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        l1z1.sh
+Sending        l1z2.sh
+Sending        l1z3.sh
+Sending        l1z4.sh
+Sending        l1z5.sh
+Sending        l1z6.sh
+Committing transaction...
+Committed revision 56.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ ./set-mime.sh "$REPO/Sem5/SrodowiskoProgramisty/Lista2" '*.txt'
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/SrodowiskoProgramisty/Lista2'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ ./set-mime.sh "$REPO/Sem5/SrodowiskoProgramisty/Lista2" '*.txt'
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ustawiam svn:mime-type: ./zad4/sprawozdanie.txt
+property 'svn:mime-type' set on 'zad4/sprawozdanie.txt'
+ustawiam svn:mime-type: ./zad6/b/c.txt
+property 'svn:mime-type' set on 'zad6/b/c.txt'
+ustawiam svn:mime-type: ./zad6/b/b.txt
+property 'svn:mime-type' set on 'zad6/b/b.txt'
+ustawiam svn:mime-type: ./zad6/sprawozdanie.txt
+property 'svn:mime-type' set on 'zad6/sprawozdanie.txt'
+ustawiam svn:mime-type: ./zad6/a/a.txt
+property 'svn:mime-type' set on 'zad6/a/a.txt'
+ustawiam svn:mime-type: ./zad3/sprawozdanie.txt
+property 'svn:mime-type' set on 'zad3/sprawozdanie.txt'
+ustawiam svn:mime-type: ./zad1/sprawozdanie.txt
+property 'svn:mime-type' set on 'zad1/sprawozdanie.txt'
+ustawiam svn:mime-type: ./zad1/notatka.txt
+property 'svn:mime-type' set on 'zad1/notatka.txt'
+ustawiam svn:mime-type: ./zad2/sprawozdanie.txt
+property 'svn:mime-type' set on 'zad2/sprawozdanie.txt'
+ustawiam svn:mime-type: ./zad5/sprawozdanie.txt
+property 'svn:mime-type' set on 'zad5/sprawozdanie.txt'
+ustawiam svn:mime-type: ./zad5/plik.txt
+property 'svn:mime-type' set on 'zad5/plik.txt'
+ M      zad1/notatka.txt
+ M      zad1/sprawozdanie.txt
+ M      zad2/sprawozdanie.txt
+ M      zad3/sprawozdanie.txt
+ M      zad4/sprawozdanie.txt
+ M      zad5/plik.txt
+ M      zad5/sprawozdanie.txt
+ M      zad6/a/a.txt
+ M      zad6/b/b.txt
+ M      zad6/b/c.txt
+ M      zad6/sprawozdanie.txt
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        zad1/notatka.txt
+Sending        zad1/sprawozdanie.txt
+Sending        zad2/sprawozdanie.txt
+Sending        zad3/sprawozdanie.txt
+Sending        zad4/sprawozdanie.txt
+Sending        zad5/plik.txt
+Sending        zad5/sprawozdanie.txt
+Sending        zad6/a/a.txt
+Sending        zad6/b/b.txt
+Sending        zad6/b/c.txt
+Sending        zad6/sprawozdanie.txt
+Committing transaction...
+Committed revision 57.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ ./set-mime.sh "$REPO/Sem5/SrodowiskoProgramisty/Lista2" '*.sh'
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ustawiam svn:mime-type: ./zad3/l1z1.sh
+property 'svn:mime-type' set on 'zad3/l1z1.sh'
+ustawiam svn:mime-type: ./zad7/set-mime.sh
+property 'svn:mime-type' set on 'zad7/set-mime.sh'
+ M      zad3/l1z1.sh
+ M      zad7/set-mime.sh
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        zad3/l1z1.sh
+Sending        zad7/set-mime.sh
+Committing transaction...
+Committed revision 58.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ svn update --username "$SVNUSER"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ U   set-mime.sh
+Updated to revision 58.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ svn propget svn:mime-type \
+  "$REPO/Sem5/SrodowiskoProgramisty/Lista1/sprawozdanie.txt"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+text/plain;charset=utf-8
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ svn log -v .
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r58 | 283981 | 2026-11-06 14:52:31 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   M /Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+   M /Sem5/SrodowiskoProgramisty/Lista2/zad7/set-mime.sh
+
+zad7: svn:mime-type text/plain;charset=utf-8 dla *.sh
+------------------------------------------------------------------------
+r54 | 283981 | 2026-11-06 14:46:47 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad7/set-mime.sh
+
+zad7: skrypt set-mime.sh
+------------------------------------------------------------------------
+r12 | 283981 | 2026-11-06 12:00:55 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Lista1
+   D /Lista2
+   D /Lista3
+   D /Lista4
+   D /ProgramowanieWspolbiezne
+   A /Sem4
+   A /Sem4/Lista1 (from /Lista1:11)
+   A /Sem4/Lista2 (from /Lista2:11)
+   A /Sem4/Lista3 (from /Lista3:11)
+   A /Sem4/Lista4 (from /Lista4:11)
+   A /Sem5
+   A /Sem5/ProgramowanieWspolbiezne (from /ProgramowanieWspolbiezne:11)
+   A /Sem5/SrodowiskoProgramisty (from /SrodowiskoProgramisty:11)
+   D /SrodowiskoProgramisty
+
+Porzadek: Lista1-4 -> Sem4, SP i PW -> Sem5
+------------------------------------------------------------------------
+r11 | 283981 | 2026-11-06 11:53:29 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /SrodowiskoProgramisty/Lista2
+   A /SrodowiskoProgramisty/Lista2/zad1
+   A /SrodowiskoProgramisty/Lista2/zad2
+   A /SrodowiskoProgramisty/Lista2/zad3
+   A /SrodowiskoProgramisty/Lista2/zad4
+   A /SrodowiskoProgramisty/Lista2/zad5
+   A /SrodowiskoProgramisty/Lista2/zad6
+   A /SrodowiskoProgramisty/Lista2/zad7
+
+Lista 2: katalogi zadan
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad7 (master >)
+$ # W przegladarce:
+# https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/SrodowiskoProgramisty/Lista1/sprawozdanie.txt
+# „Szymon Stasieńko” ma byc czytelne.
+tmux capture-pane -p -S'-' -E'-' -J > /tmp/l2z7.log
+

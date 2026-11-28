@@ -1,0 +1,25 @@
+Klasyfikacja
+
+Dla b = 1,...,B:
+    Utwórz próbkę bootstrapową Db z D
+    Wytrenuj drzewo Tb:
+        W każdym węźle:
+            Losowo wybierz m cech spośród p cech
+            Znajdź najlepszy podział tylko wśród tych m cech
+        Rozwijaj drzewo do warunku stopu
+
+Predykcja dla nowej obserwacji x:
+    Każde drzewo zwraca klasę Cb(x)
+    Wynik = głosowanie większościowe
+
+Regresja
+
+Dane treningowe D
+Liczba drzew B
+
+Dla b = 1,...,B:
+    Utwórz próbkę bootstrapową Db
+    Wytrenuj drzewo regresyjne Tb
+
+Predykcja dla nowej obserwacji x:
+    Wynik = średnia z predykcji wszystkich drzew

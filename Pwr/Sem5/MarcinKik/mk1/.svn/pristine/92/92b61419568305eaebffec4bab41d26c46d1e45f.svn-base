@@ -1,0 +1,58 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+# Lista 3, zadanie 2 — liczba wystapien slow w rewizji operacyjnej
+cd /home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad2
+pwd
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad2
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad2 (master >)
+$ ls -l l3z2.sh  
+-rwxr-xr-x 1 stasienk stasienk 391 Nov 15 00:14 l3z2.sh
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad2 (master >)
+$ # rewizja 15
+./l3z2.sh 15 https://repo.cs.pwr.edu.pl/info/SP/l3/a/                                                                               
+10 a
+3 aa
+1 aaa
+1 aaaab
+1 aaabb
+2 aab
+1 aabab
+1 aabbb
+6 ab
+1 aba
+1 abaab
+1 ababb
+2 abb
+1 abbab
+1 abbbb
+10 b
+1 bab
+3 bb
+1 bbb
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad2 (master >)
+$ # rewizja 23
+./l3z2.sh 23 https://repo.cs.pwr.edu.pl/info/SP/l3/a/                                                                               
+6 a
+3 aa
+1 aaa
+1 aaaab
+1 aaabb
+2 aab
+1 aabab
+1 aabbb
+4 ab
+1 aba
+1 abaab
+1 ababb
+1 abb
+1 abbab
+1 abbbb
+5 b
+1 bab
+1 bb
+3 c
+2 d
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad2 (master >)
+$ tmux capture-pane -p -S'-' -E'-' -J > /tmp/l3z2.log
+less /tmp/l3z2.log
+

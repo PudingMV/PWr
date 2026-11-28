@@ -1,0 +1,233 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+# Lista 2, zadanie 3 — svn:executable
+
+export REPO='https://repo.cs.pwr.edu.pl/283981-dir/mk1'
+export SVNUSER='283981'
+export BASE='/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1'
+export URL="$REPO/Sem5/SrodowiskoProgramisty/Lista2/zad3"
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # skrypt z listy 1, na razie bez bitu wykonywania
+cd "$BASE"
+svn update --username "$SVNUSER" Sem5/SrodowiskoProgramisty/Lista2/zad3
+Updating 'Sem5/SrodowiskoProgramisty/Lista2/zad3':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 31.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ cp Sem5/SrodowiskoProgramisty/Lista1/l1z1.sh Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+chmod a-x Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+svn add Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+A         Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn proplist -v Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn status Sem5/SrodowiskoProgramisty/Lista2/zad3
+svn commit --username "$SVNUSER" -m "zad3: skrypt bez svn:executable"
+A       Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Commit failed (details follow):
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn commit --username "$SVNUSER" -m "zad3: skrypt bez svn:executable"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+Transmitting file data .done
+Committing transaction...
+Committed revision 32.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # osobna kopia: brak bitu x, uruchomienie ./ sie nie udaje
+rm -rf /tmp/zad3-wc
+svn checkout --username "$SVNUSER" "$URL" /tmp/zad3-wc
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    /tmp/zad3-wc/l1z1.sh
+Checked out revision 32.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ cd /tmp/zad3-wc
+pwd
+ls -l l1z1.sh
+svn proplist -v l1z1.sh
+/tmp/zad3-wc
+-rw-r--r-- 1 stasienk stasienk 37 Nov  6 13:18 l1z1.sh
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ ./l1z1.sh .
+-bash: ./l1z1.sh: Permission denied
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ # ustawienie wlasnosci w kopii, w ktorej jest skrypt
+cd "$BASE/Sem5/SrodowiskoProgramisty/Lista2/zad3"
+pwd
+svn propset svn:executable '*' l1z1.sh
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3
+property 'svn:executable' set on 'l1z1.sh'
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ svn proplist -v l1z1.sh
+Properties on 'l1z1.sh':
+  svn:executable
+    *
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ ls -l l1z1.sh
+-rwxr-xr-x 1 stasienk stasienk 37 Nov  6 13:16 l1z1.sh
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ svn commit --username "$SVNUSER" -m "zad3: ustawienie svn:executable"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        l1z1.sh
+Committing transaction...
+Committed revision 33.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ # update drugiej kopii: bit x pojawia sie sam, skrypt dziala
+cd /tmp/zad3-wc
+pwd
+svn update --username "$SVNUSER"
+/tmp/zad3-wc
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ U   l1z1.sh
+Updated to revision 33.
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ ls -l l1z1.sh
+-rwxr-xr-x 1 stasienk stasienk 37 Nov  6 13:19 l1z1.sh
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ svn proplist -v l1z1.sh
+Properties on 'l1z1.sh':
+  svn:executable
+    *
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ ./l1z1.sh .
+./.svn/entries
+./.svn/format
+./.svn/pristine/13/1342d9935a129dcc6fd8676c3413165385dabbbc.svn-base
+./.svn/wc.db
+./.svn/wc.db-journal
+./l1z1.sh
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ # skasowanie wlasnosci
+cd "$BASE/Sem5/SrodowiskoProgramisty/Lista2/zad3"
+pwd
+svn propdel svn:executable l1z1.sh
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3
+property 'svn:executable' deleted from 'l1z1.sh'.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ svn proplist -v l1z1.sh
+ls -l l1z1.sh
+-rw-r--r-- 1 stasienk stasienk 37 Nov  6 13:16 l1z1.sh
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ svn commit --username "$SVNUSER" -m "zad3: skasowanie svn:executable"
+
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        l1z1.sh
+Committing transaction...
+Committed revision 34.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ # update: bit x znika, ./ znowu nie dziala
+cd /tmp/zad3-wc
+pwd
+svn update --username "$SVNUSER"
+/tmp/zad3-wc
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+ U   l1z1.sh
+Updated to revision 34.
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ ls -l l1z1.sh
+svn proplist -v l1z1.sh
+-rw-r--r-- 1 stasienk stasienk 37 Nov  6 13:20 l1z1.sh
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ ./l1z1.sh .
+
+-bash: ./l1z1.sh: Permission denied
+stasienk@wsl2-u24.04-nokia:/tmp/zad3-wc 
+$ # slad wlasnosci w historii zad3
+cd "$BASE/Sem5/SrodowiskoProgramisty/Lista2/zad3"
+svn update --username "$SVNUSER"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 34.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ svn log -v .
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r34 | 283981 | 2026-11-06 13:20:12 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   M /Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+
+zad3: skasowanie svn:executable
+------------------------------------------------------------------------
+r33 | 283981 | 2026-11-06 13:19:08 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   M /Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+
+zad3: ustawienie svn:executable
+------------------------------------------------------------------------
+r32 | 283981 | 2026-11-06 13:17:29 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+
+zad3: skrypt bez svn:executable
+------------------------------------------------------------------------
+r31 | 283981 | 2026-11-06 13:16:08 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+
+zad3: usuniecie l1z1.sh przed demonstracja
+------------------------------------------------------------------------
+r30 | 283981 | 2026-11-06 13:15:09 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /Sem5/SrodowiskoProgramisty/Lista2/zad3/l1z1.sh
+
+zad3: usuniecie l1z1.sh przed ponowna demonstracja
+------------------------------------------------------------------------
+r12 | 283981 | 2026-11-06 12:00:55 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   D /Lista1
+   D /Lista2
+   D /Lista3
+   D /Lista4
+   D /ProgramowanieWspolbiezne
+   A /Sem4
+   A /Sem4/Lista1 (from /Lista1:11)
+   A /Sem4/Lista2 (from /Lista2:11)
+   A /Sem4/Lista3 (from /Lista3:11)
+   A /Sem4/Lista4 (from /Lista4:11)
+   A /Sem5
+   A /Sem5/ProgramowanieWspolbiezne (from /ProgramowanieWspolbiezne:11)
+   A /Sem5/SrodowiskoProgramisty (from /SrodowiskoProgramisty:11)
+   D /SrodowiskoProgramisty
+
+Porzadek: Lista1-4 -> Sem4, SP i PW -> Sem5
+------------------------------------------------------------------------
+r11 | 283981 | 2026-11-06 11:53:29 +0100 (Fri, 06 Nov 2026) | 1 line
+Changed paths:
+   A /SrodowiskoProgramisty/Lista2
+   A /SrodowiskoProgramisty/Lista2/zad1
+   A /SrodowiskoProgramisty/Lista2/zad2
+   A /SrodowiskoProgramisty/Lista2/zad3
+   A /SrodowiskoProgramisty/Lista2/zad4
+   A /SrodowiskoProgramisty/Lista2/zad5
+   A /SrodowiskoProgramisty/Lista2/zad6
+   A /SrodowiskoProgramisty/Lista2/zad7
+
+Lista 2: katalogi zadan
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista2/zad3 (master >)
+$ tmux capture-pane -p -S'-' -E'-' -J > /tmp/l2z3.log
+

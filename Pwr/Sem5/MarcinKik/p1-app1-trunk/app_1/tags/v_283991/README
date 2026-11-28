@@ -1,0 +1,30 @@
+Ten plik README utworzony, żeby studenci mogli umieszczać 
+tu opisy działania swoich podprogramów.
+
+
+Wywołanie programu:
+
+   program ARG
+
+Dla poszczególnych wartości ARG program działa następująco:
+
+    283992 - wczytuje nieujemną liczbę całkowitą i wypisuje ją w systemie piątkowym;
+         0 - wyświetla ogólny opis działania podprogramów;
+       999 - wczytuje liczbę i drukuje jej kwadrat;
+    283942 - wczytuje liczbę i drukuje wszystkie jej dzielniki.
+    279786 - wczytuje liczbę i sprawdza, czy jest pierwsza;
+    283939 - wczytuje liczby całkowite i wypisuje minimum, maksimum, średnią i medianę;
+    282210 - wczytuje liczbę n i tworzy odwrócone drzewo geneaologiczne seg-faultow głębokości n
+    283943 - wczytuje liczbę całkowitą nieujemną i sprawdza, czy jest palindromem;
+    283986 - wczytuje liczbe calkowita i oblicza sume jej cyfr;
+    283972 - wczytuje liczbę n i wypisuje n-ty wyraz ciągu Fibonacciego;
+    283950 - wczytuje dwie liczby całkowite i wypisuje ich największy wspólny dzielnik (NWD);
+    283991 - wczytuje liczbe calkowita od 0 do 20 i oblicza jej silnie;
+    283993 - wczytuje nieujemną liczbę całkowitą n i wypisuje sumę liczb od 1 do n;
+
+Dodatkowo, po zreintegrowaniu swojej gałęzi do trunk-a student ma utworzyć 
+w katalogu: 
+
+^/app_1/tags
+
+własnego taga tej wersji o nazwie: v_<nr_indeksu>

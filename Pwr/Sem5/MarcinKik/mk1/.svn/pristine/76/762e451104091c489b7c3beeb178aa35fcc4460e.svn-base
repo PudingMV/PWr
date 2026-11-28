@@ -1,0 +1,4798 @@
+puding@DESKTOP-QE0385U:/mnt/c/Users/janos/Desktop/PWr/Pwr/Sem4/AlgorytmyIStrukturyDanych/mk1$ # Szymon Stasieńko 283981
+puding@DESKTOP-QE0385U:/mnt/c/Users/janos/Desktop/PWr/Pwr/Sem4/AlgorytmyIStrukturyDanych/mk1$ svn export https://repo.cs.pwr.edu.pl/283981-dir/mk1/Lista4 /tmp/Lista4tmp
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    /tmp/Lista4tmp
+A    /tmp/Lista4tmp/wykresy
+A    /tmp/Lista4tmp/zad1
+A    /tmp/Lista4tmp/zad2
+A    /tmp/Lista4tmp/zad3
+A    /tmp/Lista4tmp/zad4
+A    /tmp/Lista4tmp/zad5
+A    /tmp/Lista4tmp/zad3/main.cpp
+A    /tmp/Lista4tmp/zad6
+A    /tmp/Lista4tmp/zad4/plot_results.py
+A    /tmp/Lista4tmp/zad5/plot.py
+A    /tmp/Lista4tmp/zad5/plot_logscale.py
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario1_avgComp.png
+A    /tmp/Lista4tmp/zad6/main.cpp
+A    /tmp/Lista4tmp/zad6/plot.py
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario1_avgHeight.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario1_avgPointerOps.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario1_maxComp_normalized_by_n.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario1_maxHeight_normalized_by_n.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario1_maxPointerOps_normalized_by_n.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario2_avgComp.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario2_avgHeight.png
+A    /tmp/Lista4tmp/wykresy/logscale_mst_algorithms_comparison.png
+A    /tmp/Lista4tmp/zad1/Tree.hpp
+A    /tmp/Lista4tmp/zad2/Tree.hpp
+A    /tmp/Lista4tmp/zad2/plot_results.py
+A    /tmp/Lista4tmp/zad3/SplayTree.hpp
+A    /tmp/Lista4tmp/zad4/main.cpp
+A    /tmp/Lista4tmp/zad5/main.cpp
+A    /tmp/Lista4tmp/zad6/broadcast_results.csv
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario2_avgPointerOps.png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario2_maxComp_normalized_by_log₂(n).png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario2_maxHeight_normalized_by_log₂(n).png
+A    /tmp/Lista4tmp/wykresy/SplayTree_Scenario2_maxPointerOps_normalized_by_log₂(n).png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario1_avgComp.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario1_avgHeight.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario1_avgPointerOps.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario1_maxComp_normalized_by_n.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario1_maxHeight_normalized_by_n.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario1_maxPointerOps_normalized_by_n.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario2_avgComp.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario2_avgHeight.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario2_avgPointerOps.png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario2_maxComp_normalized_by_log₂(n).png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario2_maxHeight_normalized_by_log₂(n).png
+A    /tmp/Lista4tmp/wykresy/Tree_Scenario2_maxPointerOps_normalized_by_log₂(n).png
+A    /tmp/Lista4tmp/wykresy/broadcast_plot.png
+A    /tmp/Lista4tmp/wykresy/mst_algorithms_comparison.png
+A    /tmp/Lista4tmp/zad1/main.cpp
+A    /tmp/Lista4tmp/zad2/main.cpp
+A    /tmp/Lista4tmp/zad2/results.csv
+A    /tmp/Lista4tmp/zad4/SplayTree.hpp
+A    /tmp/Lista4tmp/zad4/results.csv
+A    /tmp/Lista4tmp/zad5/results.csv
+Exported revision 6.
+puding@DESKTOP-QE0385U:/mnt/c/Users/janos/Desktop/PWr/Pwr/Sem4/AlgorytmyIStrukturyDanych/mk1$ cd tmp/Lista4tmp
+-bash: cd: tmp/Lista4tmp: No such file or directory
+puding@DESKTOP-QE0385U:/mnt/c/Users/janos/Desktop/PWr/Pwr/Sem4/AlgorytmyIStrukturyDanych/mk1$ cd /tmp/Lista4tmp/                                         
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp$ ls
+wykresy  zad1  zad2  zad3  zad4  zad5  zad6
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp$ cd zad1
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad1$ ls
+Tree.hpp  main.cpp
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad1$ g++ main.cpp -o main
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad1$ ./main
+TEST 1
+Insert 1..30
+Delete random permutation
+insert 1
+1
+height = 1
+BST valid = true
+
+insert 2
+│   ┌── 2
+1
+height = 2
+BST valid = true
+
+insert 3
+│       ┌── 3
+│   ┌── 2
+1
+height = 3
+BST valid = true
+
+insert 4
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 4
+BST valid = true
+
+insert 5
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 5
+BST valid = true
+
+insert 6
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 6
+BST valid = true
+
+insert 7
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 7
+BST valid = true
+
+insert 8
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 8
+BST valid = true
+
+insert 9
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 9
+BST valid = true
+
+insert 10
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 10
+BST valid = true
+
+insert 11
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 11
+BST valid = true
+
+insert 12
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 12
+BST valid = true
+
+insert 13
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 13
+BST valid = true
+
+insert 14
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 14
+BST valid = true
+
+insert 15
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 15
+BST valid = true
+
+insert 16
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 16
+BST valid = true
+
+insert 17
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 17
+BST valid = true
+
+insert 18
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 18
+BST valid = true
+
+insert 19
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 19
+BST valid = true
+
+insert 20
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 20
+BST valid = true
+
+insert 21
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 21
+BST valid = true
+
+insert 22
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 22
+BST valid = true
+
+insert 23
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 23
+BST valid = true
+
+insert 24
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 24
+BST valid = true
+
+insert 25
+│                                                                                               ┌── 25
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 25
+BST valid = true
+
+insert 26
+│                                                                                                   ┌── 26
+│                                                                                               ┌── 25
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 26
+BST valid = true
+
+insert 27
+│                                                                                                       ┌── 27
+│                                                                                                   ┌── 26
+│                                                                                               ┌── 25
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 27
+BST valid = true
+
+insert 28
+│                                                                                                           ┌── 28
+│                                                                                                       ┌── 27
+│                                                                                                   ┌── 26
+│                                                                                               ┌── 25
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 28
+BST valid = true
+
+insert 29
+│                                                                                                               ┌── 29
+│                                                                                                           ┌── 28
+│                                                                                                       ┌── 27
+│                                                                                                   ┌── 26
+│                                                                                               ┌── 25
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 29
+BST valid = true
+
+insert 30
+│                                                                                                                   ┌── 30
+│                                                                                                               ┌── 29
+│                                                                                                           ┌── 28
+│                                                                                                       ┌── 27
+│                                                                                                   ┌── 26
+│                                                                                               ┌── 25
+│                                                                                           ┌── 24
+│                                                                                       ┌── 23
+│                                                                                   ┌── 22
+│                                                                               ┌── 21
+│                                                                           ┌── 20
+│                                                                       ┌── 19
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 30
+BST valid = true
+
+
+Deletion order:
+19 13 16 8 5 20 26 12 1 27 23 18 10 3 21 28 7 11 6 14 30 22 15 9 25 24 4 29 17 2 
+
+delete 19
+│                                                                                                               ┌── 30
+│                                                                                                           ┌── 29
+│                                                                                                       ┌── 28
+│                                                                                                   ┌── 27
+│                                                                                               ┌── 26
+│                                                                                           ┌── 25
+│                                                                                       ┌── 24
+│                                                                                   ┌── 23
+│                                                                               ┌── 22
+│                                                                           ┌── 21
+│                                                                       ┌── 20
+│                                                                   ┌── 18
+│                                                               ┌── 17
+│                                                           ┌── 16
+│                                                       ┌── 15
+│                                                   ┌── 14
+│                                               ┌── 13
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 29
+BST valid = true
+
+delete 13
+│                                                                                                           ┌── 30
+│                                                                                                       ┌── 29
+│                                                                                                   ┌── 28
+│                                                                                               ┌── 27
+│                                                                                           ┌── 26
+│                                                                                       ┌── 25
+│                                                                                   ┌── 24
+│                                                                               ┌── 23
+│                                                                           ┌── 22
+│                                                                       ┌── 21
+│                                                                   ┌── 20
+│                                                               ┌── 18
+│                                                           ┌── 17
+│                                                       ┌── 16
+│                                                   ┌── 15
+│                                               ┌── 14
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 28
+BST valid = true
+
+delete 16
+│                                                                                                       ┌── 30
+│                                                                                                   ┌── 29
+│                                                                                               ┌── 28
+│                                                                                           ┌── 27
+│                                                                                       ┌── 26
+│                                                                                   ┌── 25
+│                                                                               ┌── 24
+│                                                                           ┌── 23
+│                                                                       ┌── 22
+│                                                                   ┌── 21
+│                                                               ┌── 20
+│                                                           ┌── 18
+│                                                       ┌── 17
+│                                                   ┌── 15
+│                                               ┌── 14
+│                                           ┌── 12
+│                                       ┌── 11
+│                                   ┌── 10
+│                               ┌── 9
+│                           ┌── 8
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 27
+BST valid = true
+
+delete 8
+│                                                                                                   ┌── 30
+│                                                                                               ┌── 29
+│                                                                                           ┌── 28
+│                                                                                       ┌── 27
+│                                                                                   ┌── 26
+│                                                                               ┌── 25
+│                                                                           ┌── 24
+│                                                                       ┌── 23
+│                                                                   ┌── 22
+│                                                               ┌── 21
+│                                                           ┌── 20
+│                                                       ┌── 18
+│                                                   ┌── 17
+│                                               ┌── 15
+│                                           ┌── 14
+│                                       ┌── 12
+│                                   ┌── 11
+│                               ┌── 10
+│                           ┌── 9
+│                       ┌── 7
+│                   ┌── 6
+│               ┌── 5
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 26
+BST valid = true
+
+delete 5
+│                                                                                               ┌── 30
+│                                                                                           ┌── 29
+│                                                                                       ┌── 28
+│                                                                                   ┌── 27
+│                                                                               ┌── 26
+│                                                                           ┌── 25
+│                                                                       ┌── 24
+│                                                                   ┌── 23
+│                                                               ┌── 22
+│                                                           ┌── 21
+│                                                       ┌── 20
+│                                                   ┌── 18
+│                                               ┌── 17
+│                                           ┌── 15
+│                                       ┌── 14
+│                                   ┌── 12
+│                               ┌── 11
+│                           ┌── 10
+│                       ┌── 9
+│                   ┌── 7
+│               ┌── 6
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 25
+BST valid = true
+
+delete 20
+│                                                                                           ┌── 30
+│                                                                                       ┌── 29
+│                                                                                   ┌── 28
+│                                                                               ┌── 27
+│                                                                           ┌── 26
+│                                                                       ┌── 25
+│                                                                   ┌── 24
+│                                                               ┌── 23
+│                                                           ┌── 22
+│                                                       ┌── 21
+│                                                   ┌── 18
+│                                               ┌── 17
+│                                           ┌── 15
+│                                       ┌── 14
+│                                   ┌── 12
+│                               ┌── 11
+│                           ┌── 10
+│                       ┌── 9
+│                   ┌── 7
+│               ┌── 6
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 24
+BST valid = true
+
+delete 26
+│                                                                                       ┌── 30
+│                                                                                   ┌── 29
+│                                                                               ┌── 28
+│                                                                           ┌── 27
+│                                                                       ┌── 25
+│                                                                   ┌── 24
+│                                                               ┌── 23
+│                                                           ┌── 22
+│                                                       ┌── 21
+│                                                   ┌── 18
+│                                               ┌── 17
+│                                           ┌── 15
+│                                       ┌── 14
+│                                   ┌── 12
+│                               ┌── 11
+│                           ┌── 10
+│                       ┌── 9
+│                   ┌── 7
+│               ┌── 6
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 23
+BST valid = true
+
+delete 12
+│                                                                                   ┌── 30
+│                                                                               ┌── 29
+│                                                                           ┌── 28
+│                                                                       ┌── 27
+│                                                                   ┌── 25
+│                                                               ┌── 24
+│                                                           ┌── 23
+│                                                       ┌── 22
+│                                                   ┌── 21
+│                                               ┌── 18
+│                                           ┌── 17
+│                                       ┌── 15
+│                                   ┌── 14
+│                               ┌── 11
+│                           ┌── 10
+│                       ┌── 9
+│                   ┌── 7
+│               ┌── 6
+│           ┌── 4
+│       ┌── 3
+│   ┌── 2
+1
+height = 22
+BST valid = true
+
+delete 1
+│                                                                               ┌── 30
+│                                                                           ┌── 29
+│                                                                       ┌── 28
+│                                                                   ┌── 27
+│                                                               ┌── 25
+│                                                           ┌── 24
+│                                                       ┌── 23
+│                                                   ┌── 22
+│                                               ┌── 21
+│                                           ┌── 18
+│                                       ┌── 17
+│                                   ┌── 15
+│                               ┌── 14
+│                           ┌── 11
+│                       ┌── 10
+│                   ┌── 9
+│               ┌── 7
+│           ┌── 6
+│       ┌── 4
+│   ┌── 3
+2
+height = 21
+BST valid = true
+
+delete 27
+│                                                                           ┌── 30
+│                                                                       ┌── 29
+│                                                                   ┌── 28
+│                                                               ┌── 25
+│                                                           ┌── 24
+│                                                       ┌── 23
+│                                                   ┌── 22
+│                                               ┌── 21
+│                                           ┌── 18
+│                                       ┌── 17
+│                                   ┌── 15
+│                               ┌── 14
+│                           ┌── 11
+│                       ┌── 10
+│                   ┌── 9
+│               ┌── 7
+│           ┌── 6
+│       ┌── 4
+│   ┌── 3
+2
+height = 20
+BST valid = true
+
+delete 23
+│                                                                       ┌── 30
+│                                                                   ┌── 29
+│                                                               ┌── 28
+│                                                           ┌── 25
+│                                                       ┌── 24
+│                                                   ┌── 22
+│                                               ┌── 21
+│                                           ┌── 18
+│                                       ┌── 17
+│                                   ┌── 15
+│                               ┌── 14
+│                           ┌── 11
+│                       ┌── 10
+│                   ┌── 9
+│               ┌── 7
+│           ┌── 6
+│       ┌── 4
+│   ┌── 3
+2
+height = 19
+BST valid = true
+
+delete 18
+│                                                                   ┌── 30
+│                                                               ┌── 29
+│                                                           ┌── 28
+│                                                       ┌── 25
+│                                                   ┌── 24
+│                                               ┌── 22
+│                                           ┌── 21
+│                                       ┌── 17
+│                                   ┌── 15
+│                               ┌── 14
+│                           ┌── 11
+│                       ┌── 10
+│                   ┌── 9
+│               ┌── 7
+│           ┌── 6
+│       ┌── 4
+│   ┌── 3
+2
+height = 18
+BST valid = true
+
+delete 10
+│                                                               ┌── 30
+│                                                           ┌── 29
+│                                                       ┌── 28
+│                                                   ┌── 25
+│                                               ┌── 24
+│                                           ┌── 22
+│                                       ┌── 21
+│                                   ┌── 17
+│                               ┌── 15
+│                           ┌── 14
+│                       ┌── 11
+│                   ┌── 9
+│               ┌── 7
+│           ┌── 6
+│       ┌── 4
+│   ┌── 3
+2
+height = 17
+BST valid = true
+
+delete 3
+│                                                           ┌── 30
+│                                                       ┌── 29
+│                                                   ┌── 28
+│                                               ┌── 25
+│                                           ┌── 24
+│                                       ┌── 22
+│                                   ┌── 21
+│                               ┌── 17
+│                           ┌── 15
+│                       ┌── 14
+│                   ┌── 11
+│               ┌── 9
+│           ┌── 7
+│       ┌── 6
+│   ┌── 4
+2
+height = 16
+BST valid = true
+
+delete 21
+│                                                       ┌── 30
+│                                                   ┌── 29
+│                                               ┌── 28
+│                                           ┌── 25
+│                                       ┌── 24
+│                                   ┌── 22
+│                               ┌── 17
+│                           ┌── 15
+│                       ┌── 14
+│                   ┌── 11
+│               ┌── 9
+│           ┌── 7
+│       ┌── 6
+│   ┌── 4
+2
+height = 15
+BST valid = true
+
+delete 28
+│                                                   ┌── 30
+│                                               ┌── 29
+│                                           ┌── 25
+│                                       ┌── 24
+│                                   ┌── 22
+│                               ┌── 17
+│                           ┌── 15
+│                       ┌── 14
+│                   ┌── 11
+│               ┌── 9
+│           ┌── 7
+│       ┌── 6
+│   ┌── 4
+2
+height = 14
+BST valid = true
+
+delete 7
+│                                               ┌── 30
+│                                           ┌── 29
+│                                       ┌── 25
+│                                   ┌── 24
+│                               ┌── 22
+│                           ┌── 17
+│                       ┌── 15
+│                   ┌── 14
+│               ┌── 11
+│           ┌── 9
+│       ┌── 6
+│   ┌── 4
+2
+height = 13
+BST valid = true
+
+delete 11
+│                                           ┌── 30
+│                                       ┌── 29
+│                                   ┌── 25
+│                               ┌── 24
+│                           ┌── 22
+│                       ┌── 17
+│                   ┌── 15
+│               ┌── 14
+│           ┌── 9
+│       ┌── 6
+│   ┌── 4
+2
+height = 12
+BST valid = true
+
+delete 6
+│                                       ┌── 30
+│                                   ┌── 29
+│                               ┌── 25
+│                           ┌── 24
+│                       ┌── 22
+│                   ┌── 17
+│               ┌── 15
+│           ┌── 14
+│       ┌── 9
+│   ┌── 4
+2
+height = 11
+BST valid = true
+
+delete 14
+│                                   ┌── 30
+│                               ┌── 29
+│                           ┌── 25
+│                       ┌── 24
+│                   ┌── 22
+│               ┌── 17
+│           ┌── 15
+│       ┌── 9
+│   ┌── 4
+2
+height = 10
+BST valid = true
+
+delete 30
+│                               ┌── 29
+│                           ┌── 25
+│                       ┌── 24
+│                   ┌── 22
+│               ┌── 17
+│           ┌── 15
+│       ┌── 9
+│   ┌── 4
+2
+height = 9
+BST valid = true
+
+delete 22
+│                           ┌── 29
+│                       ┌── 25
+│                   ┌── 24
+│               ┌── 17
+│           ┌── 15
+│       ┌── 9
+│   ┌── 4
+2
+height = 8
+BST valid = true
+
+delete 15
+│                       ┌── 29
+│                   ┌── 25
+│               ┌── 24
+│           ┌── 17
+│       ┌── 9
+│   ┌── 4
+2
+height = 7
+BST valid = true
+
+delete 9
+│                   ┌── 29
+│               ┌── 25
+│           ┌── 24
+│       ┌── 17
+│   ┌── 4
+2
+height = 6
+BST valid = true
+
+delete 25
+│               ┌── 29
+│           ┌── 24
+│       ┌── 17
+│   ┌── 4
+2
+height = 5
+BST valid = true
+
+delete 24
+│           ┌── 29
+│       ┌── 17
+│   ┌── 4
+2
+height = 4
+BST valid = true
+
+delete 4
+│       ┌── 29
+│   ┌── 17
+2
+height = 3
+BST valid = true
+
+delete 29
+│   ┌── 17
+2
+height = 2
+BST valid = true
+
+delete 17
+2
+height = 1
+BST valid = true
+
+delete 2
+(empty tree)
+height = 0
+BST valid = true
+
+
+
+TEST 2
+Insert random permutation
+Delete random permutation
+Insertion order:
+4 27 14 11 12 10 25 24 5 21 23 8 18 6 9 16 19 20 17 2 1 26 29 7 30 28 13 3 22 15 
+
+insert 4
+4
+height = 1
+BST valid = true
+
+insert 27
+│   ┌── 27
+4
+height = 2
+BST valid = true
+
+insert 14
+│   ┌── 27
+│   │   └── 14
+4
+height = 3
+BST valid = true
+
+insert 11
+│   ┌── 27
+│   │   └── 14
+│   │       └── 11
+4
+height = 4
+BST valid = true
+
+insert 12
+│   ┌── 27
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+4
+height = 5
+BST valid = true
+
+insert 10
+│   ┌── 27
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+4
+height = 5
+BST valid = true
+
+insert 25
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+4
+height = 5
+BST valid = true
+
+insert 24
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+4
+height = 5
+BST valid = true
+
+insert 5
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               └── 5
+4
+height = 6
+BST valid = true
+
+insert 21
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       └── 21
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               └── 5
+4
+height = 6
+BST valid = true
+
+insert 23
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               └── 5
+4
+height = 7
+BST valid = true
+
+insert 8
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │   ┌── 8
+│   │               └── 5
+4
+height = 7
+BST valid = true
+
+insert 18
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │   ┌── 8
+│   │               └── 5
+4
+height = 7
+BST valid = true
+
+insert 6
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+height = 8
+BST valid = true
+
+insert 9
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+height = 8
+BST valid = true
+
+insert 16
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           └── 18
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+height = 8
+BST valid = true
+
+insert 19
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+height = 8
+BST valid = true
+
+insert 20
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+height = 9
+BST valid = true
+
+insert 17
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+height = 9
+BST valid = true
+
+insert 2
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+height = 9
+BST valid = true
+
+insert 1
+│   ┌── 27
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 26
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 29
+│       ┌── 29
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 7
+│       ┌── 29
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 30
+│           ┌── 30
+│       ┌── 29
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 28
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 13
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 3
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 22
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+insert 15
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 16
+│   │   │   │                   └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+Deletion order:
+16 1 29 8 30 21 27 24 10 26 2 23 15 22 19 13 17 11 9 28 25 14 6 20 18 7 5 3 4 12 
+
+delete 16
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+delete 1
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 9
+BST valid = true
+
+delete 29
+│           ┌── 30
+│       ┌── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 8
+│   │               │   │   │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 9
+BST valid = true
+
+delete 8
+│           ┌── 30
+│       ┌── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 9
+BST valid = true
+
+delete 30
+│       ┌── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 21
+│   │   │   │           │       ┌── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 9
+BST valid = true
+
+delete 21
+│       ┌── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 9
+BST valid = true
+
+delete 27
+│       ┌── 28
+│   ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   │   │       │   ┌── 23
+│   │   │   │       │   │   └── 22
+│   │   │   │       └── 20
+│   │   │   │           │   ┌── 19
+│   │   │   │           └── 18
+│   │   │   │               │   ┌── 17
+│   │   │   │               └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 9
+BST valid = true
+
+delete 24
+│       ┌── 28
+│   ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   │   ┌── 23
+│   │   │   │   │   │   └── 22
+│   │   │   │   └── 20
+│   │   │   │       │   ┌── 19
+│   │   │   │       └── 18
+│   │   │   │           │   ┌── 17
+│   │   │   │           └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           └── 10
+│   │               │       ┌── 9
+│   │               │   ┌── 7
+│   │               │   │   └── 6
+│   │               └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 8
+BST valid = true
+
+delete 10
+│       ┌── 28
+│   ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   │   ┌── 23
+│   │   │   │   │   │   └── 22
+│   │   │   │   └── 20
+│   │   │   │       │   ┌── 19
+│   │   │   │       └── 18
+│   │   │   │           │   ┌── 17
+│   │   │   │           └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 8
+BST valid = true
+
+delete 26
+│       ┌── 28
+│   ┌── 25
+│   │   │       ┌── 23
+│   │   │       │   └── 22
+│   │   │   ┌── 20
+│   │   │   │   │   ┌── 19
+│   │   │   │   └── 18
+│   │   │   │       │   ┌── 17
+│   │   │   │       └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    │   ┌── 3
+    └── 2
+height = 7
+BST valid = true
+
+delete 2
+│       ┌── 28
+│   ┌── 25
+│   │   │       ┌── 23
+│   │   │       │   └── 22
+│   │   │   ┌── 20
+│   │   │   │   │   ┌── 19
+│   │   │   │   └── 18
+│   │   │   │       │   ┌── 17
+│   │   │   │       └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 23
+│       ┌── 28
+│   ┌── 25
+│   │   │       ┌── 22
+│   │   │   ┌── 20
+│   │   │   │   │   ┌── 19
+│   │   │   │   └── 18
+│   │   │   │       │   ┌── 17
+│   │   │   │       └── 15
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 15
+│       ┌── 28
+│   ┌── 25
+│   │   │       ┌── 22
+│   │   │   ┌── 20
+│   │   │   │   │   ┌── 19
+│   │   │   │   └── 18
+│   │   │   │       └── 17
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 22
+│       ┌── 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   │   ┌── 19
+│   │   │   │   └── 18
+│   │   │   │       └── 17
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 19
+│       ┌── 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   │   │       └── 17
+│   │   └── 14
+│   │       │       ┌── 13
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 13
+│       ┌── 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   │   │       └── 17
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 17
+│       ┌── 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 11
+│   │           │       ┌── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 11
+│       ┌── 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 9
+│   │           │   ┌── 7
+│   │           │   │   └── 6
+│   │           └── 5
+4
+    └── 3
+height = 7
+BST valid = true
+
+delete 9
+│       ┌── 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 7
+│   │           │   ┌── 6
+│   │           └── 5
+4
+    └── 3
+height = 6
+BST valid = true
+
+delete 28
+│   ┌── 25
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   └── 14
+│   │       │   ┌── 12
+│   │       └── 7
+│   │           │   ┌── 6
+│   │           └── 5
+4
+    └── 3
+height = 6
+BST valid = true
+
+delete 25
+│       ┌── 20
+│       │   └── 18
+│   ┌── 14
+│   │   │   ┌── 12
+│   │   └── 7
+│   │       │   ┌── 6
+│   │       └── 5
+4
+    └── 3
+height = 5
+BST valid = true
+
+delete 14
+│       ┌── 20
+│       │   └── 18
+│   ┌── 12
+│   │   └── 7
+│   │       │   ┌── 6
+│   │       └── 5
+4
+    └── 3
+height = 5
+BST valid = true
+
+delete 6
+│       ┌── 20
+│       │   └── 18
+│   ┌── 12
+│   │   └── 7
+│   │       └── 5
+4
+    └── 3
+height = 4
+BST valid = true
+
+delete 20
+│       ┌── 18
+│   ┌── 12
+│   │   └── 7
+│   │       └── 5
+4
+    └── 3
+height = 4
+BST valid = true
+
+delete 18
+│   ┌── 12
+│   │   └── 7
+│   │       └── 5
+4
+    └── 3
+height = 4
+BST valid = true
+
+delete 7
+│   ┌── 12
+│   │   └── 5
+4
+    └── 3
+height = 3
+BST valid = true
+
+delete 5
+│   ┌── 12
+4
+    └── 3
+height = 2
+BST valid = true
+
+delete 3
+│   ┌── 12
+4
+height = 2
+BST valid = true
+
+delete 4
+12
+height = 1
+BST valid = true
+
+delete 12
+(empty tree)
+height = 0
+BST valid = true
+
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad1$ cd ..
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp$ cd zad3
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad3$ ls         
+SplayTree.hpp  main.cpp
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad3$ g++ main.cpp -o main
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad3$ ./main
+SCENARIO 1
+Insert 1..30
+Delete random permutation
+insert 1
+
+1
+height = 1
+BST valid = true
+
+insert 2
+
+2
+    └── 1
+height = 2
+BST valid = true
+
+insert 3
+
+3
+    └── 2
+        └── 1
+height = 3
+BST valid = true
+
+insert 4
+
+4
+    └── 3
+        └── 2
+            └── 1
+height = 4
+BST valid = true
+
+insert 5
+
+5
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 5
+BST valid = true
+
+insert 6
+
+6
+    └── 5
+        └── 4
+            └── 3
+                └── 2
+                    └── 1
+height = 6
+BST valid = true
+
+insert 7
+
+7
+    └── 6
+        └── 5
+            └── 4
+                └── 3
+                    └── 2
+                        └── 1
+height = 7
+BST valid = true
+
+insert 8
+
+8
+    └── 7
+        └── 6
+            └── 5
+                └── 4
+                    └── 3
+                        └── 2
+                            └── 1
+height = 8
+BST valid = true
+
+insert 9
+
+9
+    └── 8
+        └── 7
+            └── 6
+                └── 5
+                    └── 4
+                        └── 3
+                            └── 2
+                                └── 1
+height = 9
+BST valid = true
+
+insert 10
+
+10
+    └── 9
+        └── 8
+            └── 7
+                └── 6
+                    └── 5
+                        └── 4
+                            └── 3
+                                └── 2
+                                    └── 1
+height = 10
+BST valid = true
+
+insert 11
+
+11
+    └── 10
+        └── 9
+            └── 8
+                └── 7
+                    └── 6
+                        └── 5
+                            └── 4
+                                └── 3
+                                    └── 2
+                                        └── 1
+height = 11
+BST valid = true
+
+insert 12
+
+12
+    └── 11
+        └── 10
+            └── 9
+                └── 8
+                    └── 7
+                        └── 6
+                            └── 5
+                                └── 4
+                                    └── 3
+                                        └── 2
+                                            └── 1
+height = 12
+BST valid = true
+
+insert 13
+
+13
+    └── 12
+        └── 11
+            └── 10
+                └── 9
+                    └── 8
+                        └── 7
+                            └── 6
+                                └── 5
+                                    └── 4
+                                        └── 3
+                                            └── 2
+                                                └── 1
+height = 13
+BST valid = true
+
+insert 14
+
+14
+    └── 13
+        └── 12
+            └── 11
+                └── 10
+                    └── 9
+                        └── 8
+                            └── 7
+                                └── 6
+                                    └── 5
+                                        └── 4
+                                            └── 3
+                                                └── 2
+                                                    └── 1
+height = 14
+BST valid = true
+
+insert 15
+
+15
+    └── 14
+        └── 13
+            └── 12
+                └── 11
+                    └── 10
+                        └── 9
+                            └── 8
+                                └── 7
+                                    └── 6
+                                        └── 5
+                                            └── 4
+                                                └── 3
+                                                    └── 2
+                                                        └── 1
+height = 15
+BST valid = true
+
+insert 16
+
+16
+    └── 15
+        └── 14
+            └── 13
+                └── 12
+                    └── 11
+                        └── 10
+                            └── 9
+                                └── 8
+                                    └── 7
+                                        └── 6
+                                            └── 5
+                                                └── 4
+                                                    └── 3
+                                                        └── 2
+                                                            └── 1
+height = 16
+BST valid = true
+
+insert 17
+
+17
+    └── 16
+        └── 15
+            └── 14
+                └── 13
+                    └── 12
+                        └── 11
+                            └── 10
+                                └── 9
+                                    └── 8
+                                        └── 7
+                                            └── 6
+                                                └── 5
+                                                    └── 4
+                                                        └── 3
+                                                            └── 2
+                                                                └── 1
+height = 17
+BST valid = true
+
+insert 18
+
+18
+    └── 17
+        └── 16
+            └── 15
+                └── 14
+                    └── 13
+                        └── 12
+                            └── 11
+                                └── 10
+                                    └── 9
+                                        └── 8
+                                            └── 7
+                                                └── 6
+                                                    └── 5
+                                                        └── 4
+                                                            └── 3
+                                                                └── 2
+                                                                    └── 1
+height = 18
+BST valid = true
+
+insert 19
+
+19
+    └── 18
+        └── 17
+            └── 16
+                └── 15
+                    └── 14
+                        └── 13
+                            └── 12
+                                └── 11
+                                    └── 10
+                                        └── 9
+                                            └── 8
+                                                └── 7
+                                                    └── 6
+                                                        └── 5
+                                                            └── 4
+                                                                └── 3
+                                                                    └── 2
+                                                                        └── 1
+height = 19
+BST valid = true
+
+insert 20
+
+20
+    └── 19
+        └── 18
+            └── 17
+                └── 16
+                    └── 15
+                        └── 14
+                            └── 13
+                                └── 12
+                                    └── 11
+                                        └── 10
+                                            └── 9
+                                                └── 8
+                                                    └── 7
+                                                        └── 6
+                                                            └── 5
+                                                                └── 4
+                                                                    └── 3
+                                                                        └── 2
+                                                                            └── 1
+height = 20
+BST valid = true
+
+insert 21
+
+21
+    └── 20
+        └── 19
+            └── 18
+                └── 17
+                    └── 16
+                        └── 15
+                            └── 14
+                                └── 13
+                                    └── 12
+                                        └── 11
+                                            └── 10
+                                                └── 9
+                                                    └── 8
+                                                        └── 7
+                                                            └── 6
+                                                                └── 5
+                                                                    └── 4
+                                                                        └── 3
+                                                                            └── 2
+                                                                                └── 1
+height = 21
+BST valid = true
+
+insert 22
+
+22
+    └── 21
+        └── 20
+            └── 19
+                └── 18
+                    └── 17
+                        └── 16
+                            └── 15
+                                └── 14
+                                    └── 13
+                                        └── 12
+                                            └── 11
+                                                └── 10
+                                                    └── 9
+                                                        └── 8
+                                                            └── 7
+                                                                └── 6
+                                                                    └── 5
+                                                                        └── 4
+                                                                            └── 3
+                                                                                └── 2
+                                                                                    └── 1
+height = 22
+BST valid = true
+
+insert 23
+
+23
+    └── 22
+        └── 21
+            └── 20
+                └── 19
+                    └── 18
+                        └── 17
+                            └── 16
+                                └── 15
+                                    └── 14
+                                        └── 13
+                                            └── 12
+                                                └── 11
+                                                    └── 10
+                                                        └── 9
+                                                            └── 8
+                                                                └── 7
+                                                                    └── 6
+                                                                        └── 5
+                                                                            └── 4
+                                                                                └── 3
+                                                                                    └── 2
+                                                                                        └── 1
+height = 23
+BST valid = true
+
+insert 24
+
+24
+    └── 23
+        └── 22
+            └── 21
+                └── 20
+                    └── 19
+                        └── 18
+                            └── 17
+                                └── 16
+                                    └── 15
+                                        └── 14
+                                            └── 13
+                                                └── 12
+                                                    └── 11
+                                                        └── 10
+                                                            └── 9
+                                                                └── 8
+                                                                    └── 7
+                                                                        └── 6
+                                                                            └── 5
+                                                                                └── 4
+                                                                                    └── 3
+                                                                                        └── 2
+                                                                                            └── 1
+height = 24
+BST valid = true
+
+insert 25
+
+25
+    └── 24
+        └── 23
+            └── 22
+                └── 21
+                    └── 20
+                        └── 19
+                            └── 18
+                                └── 17
+                                    └── 16
+                                        └── 15
+                                            └── 14
+                                                └── 13
+                                                    └── 12
+                                                        └── 11
+                                                            └── 10
+                                                                └── 9
+                                                                    └── 8
+                                                                        └── 7
+                                                                            └── 6
+                                                                                └── 5
+                                                                                    └── 4
+                                                                                        └── 3
+                                                                                            └── 2
+                                                                                                └── 1
+height = 25
+BST valid = true
+
+insert 26
+
+26
+    └── 25
+        └── 24
+            └── 23
+                └── 22
+                    └── 21
+                        └── 20
+                            └── 19
+                                └── 18
+                                    └── 17
+                                        └── 16
+                                            └── 15
+                                                └── 14
+                                                    └── 13
+                                                        └── 12
+                                                            └── 11
+                                                                └── 10
+                                                                    └── 9
+                                                                        └── 8
+                                                                            └── 7
+                                                                                └── 6
+                                                                                    └── 5
+                                                                                        └── 4
+                                                                                            └── 3
+                                                                                                └── 2
+                                                                                                    └── 1
+height = 26
+BST valid = true
+
+insert 27
+
+27
+    └── 26
+        └── 25
+            └── 24
+                └── 23
+                    └── 22
+                        └── 21
+                            └── 20
+                                └── 19
+                                    └── 18
+                                        └── 17
+                                            └── 16
+                                                └── 15
+                                                    └── 14
+                                                        └── 13
+                                                            └── 12
+                                                                └── 11
+                                                                    └── 10
+                                                                        └── 9
+                                                                            └── 8
+                                                                                └── 7
+                                                                                    └── 6
+                                                                                        └── 5
+                                                                                            └── 4
+                                                                                                └── 3
+                                                                                                    └── 2
+                                                                                                        └── 1
+height = 27
+BST valid = true
+
+insert 28
+
+28
+    └── 27
+        └── 26
+            └── 25
+                └── 24
+                    └── 23
+                        └── 22
+                            └── 21
+                                └── 20
+                                    └── 19
+                                        └── 18
+                                            └── 17
+                                                └── 16
+                                                    └── 15
+                                                        └── 14
+                                                            └── 13
+                                                                └── 12
+                                                                    └── 11
+                                                                        └── 10
+                                                                            └── 9
+                                                                                └── 8
+                                                                                    └── 7
+                                                                                        └── 6
+                                                                                            └── 5
+                                                                                                └── 4
+                                                                                                    └── 3
+                                                                                                        └── 2
+                                                                                                            └── 1
+height = 28
+BST valid = true
+
+insert 29
+
+29
+    └── 28
+        └── 27
+            └── 26
+                └── 25
+                    └── 24
+                        └── 23
+                            └── 22
+                                └── 21
+                                    └── 20
+                                        └── 19
+                                            └── 18
+                                                └── 17
+                                                    └── 16
+                                                        └── 15
+                                                            └── 14
+                                                                └── 13
+                                                                    └── 12
+                                                                        └── 11
+                                                                            └── 10
+                                                                                └── 9
+                                                                                    └── 8
+                                                                                        └── 7
+                                                                                            └── 6
+                                                                                                └── 5
+                                                                                                    └── 4
+                                                                                                        └── 3
+                                                                                                            └── 2
+                                                                                                                └── 1
+height = 29
+BST valid = true
+
+insert 30
+
+30
+    └── 29
+        └── 28
+            └── 27
+                └── 26
+                    └── 25
+                        └── 24
+                            └── 23
+                                └── 22
+                                    └── 21
+                                        └── 20
+                                            └── 19
+                                                └── 18
+                                                    └── 17
+                                                        └── 16
+                                                            └── 15
+                                                                └── 14
+                                                                    └── 13
+                                                                        └── 12
+                                                                            └── 11
+                                                                                └── 10
+                                                                                    └── 9
+                                                                                        └── 8
+                                                                                            └── 7
+                                                                                                └── 6
+                                                                                                    └── 5
+                                                                                                        └── 4
+                                                                                                            └── 3
+                                                                                                                └── 2
+                                                                                                                    └── 1
+height = 30
+BST valid = true
+
+Deletion order:
+11 14 25 30 7 17 28 27 15 3 29 4 13 12 20 9 19 1 26 8 24 5 16 10 6 22 23 2 21 18 
+
+delete 11
+
+│       ┌── 30
+│   ┌── 29
+│   │   │   ┌── 28
+│   │   └── 27
+│   │       │   ┌── 26
+│   │       └── 25
+│   │           │   ┌── 24
+│   │           └── 23
+│   │               │   ┌── 22
+│   │               └── 21
+│   │                   │   ┌── 20
+│   │                   └── 19
+│   │                       │   ┌── 18
+│   │                       └── 17
+│   │                           │   ┌── 16
+│   │                           └── 15
+│   │                               │   ┌── 14
+│   │                               └── 13
+12
+    └── 10
+        └── 9
+            └── 8
+                └── 7
+                    └── 6
+                        └── 5
+                            └── 4
+                                └── 3
+                                    └── 2
+                                        └── 1
+height = 11
+BST valid = true
+
+delete 14
+
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   │   │   └── 24
+│   │   └── 23
+│   │       │       ┌── 22
+│   │       │   ┌── 21
+│   │       │   │   └── 20
+│   │       └── 19
+│   │           │       ┌── 18
+│   │           │   ┌── 17
+│   │           │   │   └── 16
+│   │           └── 15
+13
+    └── 12
+        └── 10
+            └── 9
+                └── 8
+                    └── 7
+                        └── 6
+                            └── 5
+                                └── 4
+                                    └── 3
+                                        └── 2
+                                            └── 1
+height = 12
+BST valid = true
+
+delete 25
+
+│           ┌── 30
+│       ┌── 29
+│       │   └── 28
+│   ┌── 27
+│   │   └── 26
+24
+    │   ┌── 23
+    │   │   │       ┌── 22
+    │   │   │   ┌── 21
+    │   │   │   │   └── 20
+    │   │   └── 19
+    │   │       │       ┌── 18
+    │   │       │   ┌── 17
+    │   │       │   │   └── 16
+    │   │       └── 15
+    └── 13
+        └── 12
+            └── 10
+                └── 9
+                    └── 8
+                        └── 7
+                            └── 6
+                                └── 5
+                                    └── 4
+                                        └── 3
+                                            └── 2
+                                                └── 1
+height = 13
+BST valid = true
+
+delete 30
+
+29
+    │   ┌── 28
+    └── 27
+        │   ┌── 26
+        └── 24
+            │   ┌── 23
+            │   │   │       ┌── 22
+            │   │   │   ┌── 21
+            │   │   │   │   └── 20
+            │   │   └── 19
+            │   │       │       ┌── 18
+            │   │       │   ┌── 17
+            │   │       │   │   └── 16
+            │   │       └── 15
+            └── 13
+                └── 12
+                    └── 10
+                        └── 9
+                            └── 8
+                                └── 7
+                                    └── 6
+                                        └── 5
+                                            └── 4
+                                                └── 3
+                                                    └── 2
+                                                        └── 1
+height = 15
+BST valid = true
+
+delete 7
+
+│   ┌── 29
+│   │   │       ┌── 28
+│   │   │   ┌── 27
+│   │   │   │   └── 26
+│   │   └── 24
+│   │       │       ┌── 23
+│   │       │       │   │       ┌── 22
+│   │       │       │   │   ┌── 21
+│   │       │       │   │   │   └── 20
+│   │       │       │   └── 19
+│   │       │       │       │       ┌── 18
+│   │       │       │       │   ┌── 17
+│   │       │       │       │   │   └── 16
+│   │       │       │       └── 15
+│   │       │   ┌── 13
+│   │       └── 12
+│   │           │   ┌── 10
+│   │           └── 9
+8
+    └── 6
+        └── 5
+            └── 4
+                └── 3
+                    └── 2
+                        └── 1
+height = 10
+BST valid = true
+
+delete 17
+
+│   ┌── 29
+│   │   │       ┌── 28
+│   │   │   ┌── 27
+│   │   │   │   └── 26
+│   │   └── 24
+│   │       └── 23
+│   │           │       ┌── 22
+│   │           │   ┌── 21
+│   │           │   │   └── 20
+│   │           └── 19
+│   │               └── 18
+16
+    │           ┌── 15
+    │       ┌── 13
+    │   ┌── 12
+    │   │   │   ┌── 10
+    │   │   └── 9
+    └── 8
+        └── 6
+            └── 5
+                └── 4
+                    └── 3
+                        └── 2
+                            └── 1
+height = 8
+BST valid = true
+
+delete 28
+
+│   ┌── 29
+27
+    │       ┌── 26
+    │   ┌── 24
+    │   │   └── 23
+    │   │       │       ┌── 22
+    │   │       │   ┌── 21
+    │   │       │   │   └── 20
+    │   │       └── 19
+    │   │           └── 18
+    └── 16
+        │           ┌── 15
+        │       ┌── 13
+        │   ┌── 12
+        │   │   │   ┌── 10
+        │   │   └── 9
+        └── 8
+            └── 6
+                └── 5
+                    └── 4
+                        └── 3
+                            └── 2
+                                └── 1
+height = 9
+BST valid = true
+
+delete 27
+
+│       ┌── 29
+│   ┌── 26
+24
+    │   ┌── 23
+    │   │   │       ┌── 22
+    │   │   │   ┌── 21
+    │   │   │   │   └── 20
+    │   │   └── 19
+    │   │       └── 18
+    └── 16
+        │           ┌── 15
+        │       ┌── 13
+        │   ┌── 12
+        │   │   │   ┌── 10
+        │   │   └── 9
+        └── 8
+            └── 6
+                └── 5
+                    └── 4
+                        └── 3
+                            └── 2
+                                └── 1
+height = 9
+BST valid = true
+
+delete 15
+
+│               ┌── 29
+│           ┌── 26
+│       ┌── 24
+│       │   └── 23
+│       │       │       ┌── 22
+│       │       │   ┌── 21
+│       │       │   │   └── 20
+│       │       └── 19
+│       │           └── 18
+│   ┌── 16
+13
+    └── 12
+        │       ┌── 10
+        │   ┌── 9
+        └── 8
+            └── 6
+                └── 5
+                    └── 4
+                        └── 3
+                            └── 2
+                                └── 1
+height = 9
+BST valid = true
+
+delete 3
+
+│                   ┌── 29
+│               ┌── 26
+│           ┌── 24
+│           │   └── 23
+│           │       │       ┌── 22
+│           │       │   ┌── 21
+│           │       │   │   └── 20
+│           │       └── 19
+│           │           └── 18
+│       ┌── 16
+│   ┌── 13
+│   │   │   ┌── 12
+│   │   │   │   │   ┌── 10
+│   │   │   │   └── 9
+│   │   └── 8
+│   │       │   ┌── 6
+│   │       └── 5
+4
+    └── 2
+        └── 1
+height = 8
+BST valid = true
+
+delete 29
+
+26
+    │   ┌── 24
+    │   │   │   ┌── 23
+    │   │   │   │   │       ┌── 22
+    │   │   │   │   │   ┌── 21
+    │   │   │   │   │   │   └── 20
+    │   │   │   │   └── 19
+    │   │   │   │       └── 18
+    │   │   └── 16
+    └── 13
+        │       ┌── 12
+        │       │   │   ┌── 10
+        │       │   └── 9
+        │   ┌── 8
+        │   │   │   ┌── 6
+        │   │   └── 5
+        └── 4
+            └── 2
+                └── 1
+height = 8
+BST valid = true
+
+delete 4
+
+│       ┌── 26
+│       │   └── 24
+│       │       │   ┌── 23
+│       │       │   │   │       ┌── 22
+│       │       │   │   │   ┌── 21
+│       │       │   │   │   │   └── 20
+│       │       │   │   └── 19
+│       │       │   │       └── 18
+│       │       └── 16
+│   ┌── 13
+│   │   │   ┌── 12
+│   │   │   │   │   ┌── 10
+│   │   │   │   └── 9
+│   │   └── 8
+│   │       │   ┌── 6
+│   │       └── 5
+2
+    └── 1
+height = 9
+BST valid = true
+
+delete 13
+
+│       ┌── 26
+│       │   └── 24
+│       │       │   ┌── 23
+│       │       │   │   │       ┌── 22
+│       │       │   │   │   ┌── 21
+│       │       │   │   │   │   └── 20
+│       │       │   │   └── 19
+│       │       │   │       └── 18
+│       │       └── 16
+│   ┌── 12
+│   │   │   ┌── 10
+│   │   └── 9
+8
+    │       ┌── 6
+    │   ┌── 5
+    └── 2
+        └── 1
+height = 9
+BST valid = true
+
+delete 12
+
+│       ┌── 26
+│       │   └── 24
+│       │       │   ┌── 23
+│       │       │   │   │       ┌── 22
+│       │       │   │   │   ┌── 21
+│       │       │   │   │   │   └── 20
+│       │       │   │   └── 19
+│       │       │   │       └── 18
+│       │       └── 16
+│   ┌── 10
+9
+    └── 8
+        │       ┌── 6
+        │   ┌── 5
+        └── 2
+            └── 1
+height = 9
+BST valid = true
+
+delete 20
+
+│   ┌── 26
+│   │   └── 24
+│   │       └── 23
+│   │           └── 22
+21
+    │           ┌── 19
+    │           │   └── 18
+    │       ┌── 16
+    │   ┌── 10
+    └── 9
+        └── 8
+            │       ┌── 6
+            │   ┌── 5
+            └── 2
+                └── 1
+height = 6
+BST valid = true
+
+delete 9
+
+│       ┌── 26
+│       │   └── 24
+│       │       └── 23
+│       │           └── 22
+│   ┌── 21
+│   │   │       ┌── 19
+│   │   │       │   └── 18
+│   │   │   ┌── 16
+│   │   └── 10
+8
+    │       ┌── 6
+    │   ┌── 5
+    └── 2
+        └── 1
+height = 6
+BST valid = true
+
+delete 19
+
+│       ┌── 26
+│       │   └── 24
+│       │       └── 23
+│       │           └── 22
+│   ┌── 21
+│   │   └── 18
+16
+    │   ┌── 10
+    └── 8
+        │       ┌── 6
+        │   ┌── 5
+        └── 2
+            └── 1
+height = 6
+BST valid = true
+
+delete 1
+
+│               ┌── 26
+│               │   └── 24
+│               │       └── 23
+│               │           └── 22
+│           ┌── 21
+│           │   └── 18
+│       ┌── 16
+│       │   └── 10
+│   ┌── 8
+│   │   │   ┌── 6
+│   │   └── 5
+2
+height = 8
+BST valid = true
+
+delete 26
+
+│   ┌── 24
+│   │   └── 23
+│   │       └── 22
+21
+    │       ┌── 18
+    │   ┌── 16
+    │   │   │   ┌── 10
+    │   │   └── 8
+    │   │       │   ┌── 6
+    │   │       └── 5
+    └── 2
+height = 6
+BST valid = true
+
+delete 8
+
+│       ┌── 24
+│       │   └── 23
+│       │       └── 22
+│   ┌── 21
+│   │   │       ┌── 18
+│   │   │   ┌── 16
+│   │   │   │   └── 10
+│   │   └── 6
+5
+    └── 2
+height = 5
+BST valid = true
+
+delete 24
+
+│   ┌── 23
+│   │   └── 22
+21
+    │           ┌── 18
+    │       ┌── 16
+    │       │   └── 10
+    │   ┌── 6
+    └── 5
+        └── 2
+height = 5
+BST valid = true
+
+delete 5
+
+│       ┌── 23
+│       │   └── 22
+│   ┌── 21
+│   │   │       ┌── 18
+│   │   │   ┌── 16
+│   │   │   │   └── 10
+│   │   └── 6
+2
+height = 5
+BST valid = true
+
+delete 16
+
+│       ┌── 23
+│       │   └── 22
+│   ┌── 21
+│   │   └── 18
+10
+    │   ┌── 6
+    └── 2
+height = 4
+BST valid = true
+
+delete 10
+
+│           ┌── 23
+│           │   └── 22
+│       ┌── 21
+│       │   └── 18
+│   ┌── 6
+2
+height = 5
+BST valid = true
+
+delete 6
+
+│       ┌── 23
+│       │   └── 22
+│   ┌── 21
+│   │   └── 18
+2
+height = 4
+BST valid = true
+
+delete 22
+
+23
+    └── 21
+        │   ┌── 18
+        └── 2
+height = 4
+BST valid = true
+
+delete 23
+
+21
+    │   ┌── 18
+    └── 2
+height = 3
+BST valid = true
+
+delete 2
+
+21
+    └── 18
+height = 2
+BST valid = true
+
+delete 21
+
+18
+height = 1
+BST valid = true
+
+delete 18
+
+(empty tree)
+height = 0
+BST valid = true
+
+
+
+SCENARIO 2
+Insert random permutation
+Delete random permutation
+Insertion order:
+11 18 15 1 9 2 20 10 17 23 8 21 27 22 25 26 16 24 5 6 14 13 7 30 28 12 3 19 4 29 
+
+insert 11
+
+11
+height = 1
+BST valid = true
+
+insert 18
+
+18
+    └── 11
+height = 2
+BST valid = true
+
+insert 15
+
+│   ┌── 18
+15
+    └── 11
+height = 2
+BST valid = true
+
+insert 1
+
+│           ┌── 18
+│       ┌── 15
+│   ┌── 11
+1
+height = 4
+BST valid = true
+
+insert 9
+
+│           ┌── 18
+│       ┌── 15
+│   ┌── 11
+9
+    └── 1
+height = 4
+BST valid = true
+
+insert 2
+
+│               ┌── 18
+│           ┌── 15
+│       ┌── 11
+│   ┌── 9
+2
+    └── 1
+height = 5
+BST valid = true
+
+insert 20
+
+20
+    │       ┌── 18
+    │       │   └── 15
+    │   ┌── 11
+    │   │   └── 9
+    └── 2
+        └── 1
+height = 5
+BST valid = true
+
+insert 10
+
+│   ┌── 20
+│   │   │   ┌── 18
+│   │   │   │   └── 15
+│   │   └── 11
+10
+    │   ┌── 9
+    └── 2
+        └── 1
+height = 5
+BST valid = true
+
+insert 17
+
+│   ┌── 20
+│   │   └── 18
+17
+    │       ┌── 15
+    │   ┌── 11
+    └── 10
+        │   ┌── 9
+        └── 2
+            └── 1
+height = 4
+BST valid = true
+
+insert 23
+
+23
+    └── 20
+        │   ┌── 18
+        └── 17
+            │       ┌── 15
+            │   ┌── 11
+            └── 10
+                │   ┌── 9
+                └── 2
+                    └── 1
+height = 6
+BST valid = true
+
+insert 8
+
+│       ┌── 23
+│   ┌── 20
+│   │   │       ┌── 18
+│   │   │   ┌── 17
+│   │   │   │   │   ┌── 15
+│   │   │   │   └── 11
+│   │   └── 10
+│   │       └── 9
+8
+    └── 2
+        └── 1
+height = 6
+BST valid = true
+
+insert 21
+
+│   ┌── 23
+21
+    │   ┌── 20
+    │   │   │       ┌── 18
+    │   │   │   ┌── 17
+    │   │   │   │   │   ┌── 15
+    │   │   │   │   └── 11
+    │   │   └── 10
+    │   │       └── 9
+    └── 8
+        └── 2
+            └── 1
+height = 7
+BST valid = true
+
+insert 27
+
+27
+    └── 23
+        └── 21
+            │   ┌── 20
+            │   │   │       ┌── 18
+            │   │   │   ┌── 17
+            │   │   │   │   │   ┌── 15
+            │   │   │   │   └── 11
+            │   │   └── 10
+            │   │       └── 9
+            └── 8
+                └── 2
+                    └── 1
+height = 9
+BST valid = true
+
+insert 22
+
+│   ┌── 27
+│   │   └── 23
+22
+    └── 21
+        │   ┌── 20
+        │   │   │       ┌── 18
+        │   │   │   ┌── 17
+        │   │   │   │   │   ┌── 15
+        │   │   │   │   └── 11
+        │   │   └── 10
+        │   │       └── 9
+        └── 8
+            └── 2
+                └── 1
+height = 8
+BST valid = true
+
+insert 25
+
+│   ┌── 27
+25
+    │   ┌── 23
+    └── 22
+        └── 21
+            │   ┌── 20
+            │   │   │       ┌── 18
+            │   │   │   ┌── 17
+            │   │   │   │   │   ┌── 15
+            │   │   │   │   └── 11
+            │   │   └── 10
+            │   │       └── 9
+            └── 8
+                └── 2
+                    └── 1
+height = 9
+BST valid = true
+
+insert 26
+
+│   ┌── 27
+26
+    └── 25
+        │   ┌── 23
+        └── 22
+            └── 21
+                │   ┌── 20
+                │   │   │       ┌── 18
+                │   │   │   ┌── 17
+                │   │   │   │   │   ┌── 15
+                │   │   │   │   └── 11
+                │   │   └── 10
+                │   │       └── 9
+                └── 8
+                    └── 2
+                        └── 1
+height = 10
+BST valid = true
+
+insert 16
+
+│           ┌── 27
+│       ┌── 26
+│   ┌── 25
+│   │   │       ┌── 23
+│   │   │   ┌── 22
+│   │   └── 21
+│   │       └── 20
+│   │           │   ┌── 18
+│   │           └── 17
+16
+    │       ┌── 15
+    │       │   └── 11
+    │   ┌── 10
+    │   │   └── 9
+    └── 8
+        └── 2
+            └── 1
+height = 6
+BST valid = true
+
+insert 24
+
+│           ┌── 27
+│       ┌── 26
+│   ┌── 25
+24
+    │       ┌── 23
+    │       │   └── 22
+    │   ┌── 21
+    │   │   └── 20
+    │   │       │   ┌── 18
+    │   │       └── 17
+    └── 16
+        │       ┌── 15
+        │       │   └── 11
+        │   ┌── 10
+        │   │   └── 9
+        └── 8
+            └── 2
+                └── 1
+height = 6
+BST valid = true
+
+insert 5
+
+│                   ┌── 27
+│               ┌── 26
+│           ┌── 25
+│       ┌── 24
+│       │   │   ┌── 23
+│       │   │   │   └── 22
+│       │   └── 21
+│       │       └── 20
+│       │           │   ┌── 18
+│       │           └── 17
+│   ┌── 16
+│   │   │       ┌── 15
+│   │   │       │   └── 11
+│   │   │   ┌── 10
+│   │   │   │   └── 9
+│   │   └── 8
+5
+    └── 2
+        └── 1
+height = 7
+BST valid = true
+
+insert 6
+
+│                       ┌── 27
+│                   ┌── 26
+│               ┌── 25
+│           ┌── 24
+│           │   │   ┌── 23
+│           │   │   │   └── 22
+│           │   └── 21
+│           │       └── 20
+│           │           │   ┌── 18
+│           │           └── 17
+│       ┌── 16
+│       │   │   ┌── 15
+│       │   │   │   └── 11
+│       │   └── 10
+│       │       └── 9
+│   ┌── 8
+6
+    └── 5
+        └── 2
+            └── 1
+height = 8
+BST valid = true
+
+insert 14
+
+│                   ┌── 27
+│               ┌── 26
+│           ┌── 25
+│       ┌── 24
+│       │   │   ┌── 23
+│       │   │   │   └── 22
+│       │   └── 21
+│       │       └── 20
+│       │           │   ┌── 18
+│       │           └── 17
+│   ┌── 16
+│   │   └── 15
+14
+    │       ┌── 11
+    │   ┌── 10
+    │   │   └── 9
+    └── 8
+        └── 6
+            └── 5
+                └── 2
+                    └── 1
+height = 7
+BST valid = true
+
+insert 13
+
+│                       ┌── 27
+│                   ┌── 26
+│               ┌── 25
+│           ┌── 24
+│           │   │   ┌── 23
+│           │   │   │   └── 22
+│           │   └── 21
+│           │       └── 20
+│           │           │   ┌── 18
+│           │           └── 17
+│       ┌── 16
+│       │   └── 15
+│   ┌── 14
+13
+    │   ┌── 11
+    │   │   └── 10
+    │   │       └── 9
+    └── 8
+        └── 6
+            └── 5
+                └── 2
+                    └── 1
+height = 8
+BST valid = true
+
+insert 7
+
+│                           ┌── 27
+│                       ┌── 26
+│                   ┌── 25
+│               ┌── 24
+│               │   │   ┌── 23
+│               │   │   │   └── 22
+│               │   └── 21
+│               │       └── 20
+│               │           │   ┌── 18
+│               │           └── 17
+│           ┌── 16
+│           │   └── 15
+│       ┌── 14
+│   ┌── 13
+│   │   │   ┌── 11
+│   │   │   │   └── 10
+│   │   │   │       └── 9
+│   │   └── 8
+7
+    └── 6
+        └── 5
+            └── 2
+                └── 1
+height = 9
+BST valid = true
+
+insert 30
+
+30
+    │           ┌── 27
+    │           │   └── 26
+    │       ┌── 25
+    │       │   └── 24
+    │       │       │   ┌── 23
+    │       │       │   │   └── 22
+    │       │       └── 21
+    │       │           └── 20
+    │       │               │   ┌── 18
+    │       │               └── 17
+    │   ┌── 16
+    │   │   │   ┌── 15
+    │   │   └── 14
+    └── 13
+        │       ┌── 11
+        │       │   └── 10
+        │       │       └── 9
+        │   ┌── 8
+        └── 7
+            └── 6
+                └── 5
+                    └── 2
+                        └── 1
+height = 9
+BST valid = true
+
+insert 28
+
+│   ┌── 30
+28
+    │   ┌── 27
+    │   │   │   ┌── 26
+    │   │   └── 25
+    │   │       └── 24
+    │   │           │   ┌── 23
+    │   │           │   │   └── 22
+    │   │           └── 21
+    │   │               └── 20
+    │   │                   │   ┌── 18
+    │   │                   └── 17
+    └── 16
+        │       ┌── 15
+        │   ┌── 14
+        └── 13
+            │       ┌── 11
+            │       │   └── 10
+            │       │       └── 9
+            │   ┌── 8
+            └── 7
+                └── 6
+                    └── 5
+                        └── 2
+                            └── 1
+height = 9
+BST valid = true
+
+insert 12
+
+│           ┌── 30
+│       ┌── 28
+│       │   └── 27
+│       │       │   ┌── 26
+│       │       └── 25
+│       │           └── 24
+│       │               │   ┌── 23
+│       │               │   │   └── 22
+│       │               └── 21
+│       │                   └── 20
+│       │                       │   ┌── 18
+│       │                       └── 17
+│   ┌── 16
+│   │   │       ┌── 15
+│   │   │   ┌── 14
+│   │   └── 13
+12
+    │   ┌── 11
+    │   │   │   ┌── 10
+    │   │   │   │   └── 9
+    │   │   └── 8
+    └── 7
+        └── 6
+            └── 5
+                └── 2
+                    └── 1
+height = 10
+BST valid = true
+
+insert 3
+
+│               ┌── 30
+│           ┌── 28
+│           │   └── 27
+│           │       │   ┌── 26
+│           │       └── 25
+│           │           └── 24
+│           │               │   ┌── 23
+│           │               │   │   └── 22
+│           │               └── 21
+│           │                   └── 20
+│           │                       │   ┌── 18
+│           │                       └── 17
+│       ┌── 16
+│       │   │       ┌── 15
+│       │   │   ┌── 14
+│       │   └── 13
+│   ┌── 12
+│   │   │       ┌── 11
+│   │   │       │   │   ┌── 10
+│   │   │       │   │   │   └── 9
+│   │   │       │   └── 8
+│   │   │   ┌── 7
+│   │   └── 6
+│   │       └── 5
+3
+    └── 2
+        └── 1
+height = 11
+BST valid = true
+
+insert 19
+
+│           ┌── 30
+│       ┌── 28
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   └── 24
+│   │       │       ┌── 23
+│   │       │       │   └── 22
+│   │       │   ┌── 21
+│   │       └── 20
+19
+    │       ┌── 18
+    │       │   └── 17
+    │   ┌── 16
+    │   │   │           ┌── 15
+    │   │   │       ┌── 14
+    │   │   │   ┌── 13
+    │   │   └── 12
+    │   │       │       ┌── 11
+    │   │       │       │   │   ┌── 10
+    │   │       │       │   │   │   └── 9
+    │   │       │       │   └── 8
+    │   │       │   ┌── 7
+    │   │       └── 6
+    │   │           └── 5
+    └── 3
+        └── 2
+            └── 1
+height = 10
+BST valid = true
+
+insert 4
+
+│               ┌── 30
+│           ┌── 28
+│       ┌── 27
+│       │   │       ┌── 26
+│       │   │   ┌── 25
+│       │   └── 24
+│       │       │       ┌── 23
+│       │       │       │   └── 22
+│       │       │   ┌── 21
+│       │       └── 20
+│   ┌── 19
+│   │   │       ┌── 18
+│   │   │       │   └── 17
+│   │   │   ┌── 16
+│   │   │   │   │       ┌── 15
+│   │   │   │   │   ┌── 14
+│   │   │   │   └── 13
+│   │   └── 12
+│   │       │           ┌── 11
+│   │       │           │   │   ┌── 10
+│   │       │           │   │   │   └── 9
+│   │       │           │   └── 8
+│   │       │       ┌── 7
+│   │       │   ┌── 6
+│   │       └── 5
+4
+    └── 3
+        └── 2
+            └── 1
+height = 10
+BST valid = true
+
+insert 29
+
+│   ┌── 30
+29
+    │       ┌── 28
+    │   ┌── 27
+    │   │   │           ┌── 26
+    │   │   │       ┌── 25
+    │   │   │   ┌── 24
+    │   │   │   │   │       ┌── 23
+    │   │   │   │   │       │   └── 22
+    │   │   │   │   │   ┌── 21
+    │   │   │   │   └── 20
+    │   │   └── 19
+    │   │       │       ┌── 18
+    │   │       │       │   └── 17
+    │   │       │   ┌── 16
+    │   │       │   │   │       ┌── 15
+    │   │       │   │   │   ┌── 14
+    │   │       │   │   └── 13
+    │   │       └── 12
+    │   │           │           ┌── 11
+    │   │           │           │   │   ┌── 10
+    │   │           │           │   │   │   └── 9
+    │   │           │           │   └── 8
+    │   │           │       ┌── 7
+    │   │           │   ┌── 6
+    │   │           └── 5
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 12
+BST valid = true
+
+Deletion order:
+28 19 21 6 22 9 30 5 13 10 25 17 29 18 11 12 27 8 2 1 4 7 15 26 23 14 16 3 24 20 
+
+delete 28
+
+│       ┌── 30
+│   ┌── 29
+27
+    │               ┌── 26
+    │           ┌── 25
+    │       ┌── 24
+    │       │   │       ┌── 23
+    │       │   │       │   └── 22
+    │       │   │   ┌── 21
+    │       │   └── 20
+    │   ┌── 19
+    │   │   │       ┌── 18
+    │   │   │       │   └── 17
+    │   │   │   ┌── 16
+    │   │   │   │   │       ┌── 15
+    │   │   │   │   │   ┌── 14
+    │   │   │   │   └── 13
+    │   │   └── 12
+    │   │       │           ┌── 11
+    │   │       │           │   │   ┌── 10
+    │   │       │           │   │   │   └── 9
+    │   │       │           │   └── 8
+    │   │       │       ┌── 7
+    │   │       │   ┌── 6
+    │   │       └── 5
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 11
+BST valid = true
+
+delete 19
+
+│           ┌── 30
+│       ┌── 29
+│   ┌── 27
+│   │   │           ┌── 26
+│   │   │       ┌── 25
+│   │   │   ┌── 24
+│   │   │   │   │       ┌── 23
+│   │   │   │   │       │   └── 22
+│   │   │   │   │   ┌── 21
+│   │   │   │   └── 20
+│   │   └── 18
+│   │       └── 17
+16
+    │               ┌── 15
+    │           ┌── 14
+    │       ┌── 13
+    │   ┌── 12
+    │   │   │           ┌── 11
+    │   │   │           │   │   ┌── 10
+    │   │   │           │   │   │   └── 9
+    │   │   │           │   └── 8
+    │   │   │       ┌── 7
+    │   │   │   ┌── 6
+    │   │   └── 5
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 10
+BST valid = true
+
+delete 21
+
+│           ┌── 30
+│       ┌── 29
+│   ┌── 27
+│   │   │       ┌── 26
+│   │   │   ┌── 25
+│   │   └── 24
+│   │       └── 23
+│   │           └── 22
+20
+    │   ┌── 18
+    │   │   └── 17
+    └── 16
+        │               ┌── 15
+        │           ┌── 14
+        │       ┌── 13
+        │   ┌── 12
+        │   │   │           ┌── 11
+        │   │   │           │   │   ┌── 10
+        │   │   │           │   │   │   └── 9
+        │   │   │           │   └── 8
+        │   │   │       ┌── 7
+        │   │   │   ┌── 6
+        │   │   └── 5
+        └── 4
+            └── 3
+                └── 2
+                    └── 1
+height = 11
+BST valid = true
+
+delete 6
+
+│                   ┌── 30
+│               ┌── 29
+│           ┌── 27
+│           │   │       ┌── 26
+│           │   │   ┌── 25
+│           │   └── 24
+│           │       └── 23
+│           │           └── 22
+│       ┌── 20
+│       │   └── 18
+│       │       └── 17
+│   ┌── 16
+│   │   │           ┌── 15
+│   │   │       ┌── 14
+│   │   │   ┌── 13
+│   │   └── 12
+│   │       │   ┌── 11
+│   │       │   │   │   ┌── 10
+│   │       │   │   │   │   └── 9
+│   │       │   │   └── 8
+│   │       └── 7
+5
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 8
+BST valid = true
+
+delete 22
+
+│               ┌── 30
+│           ┌── 29
+│       ┌── 27
+│       │   │   ┌── 26
+│       │   └── 25
+│   ┌── 24
+23
+    │   ┌── 20
+    │   │   │   ┌── 18
+    │   │   │   │   └── 17
+    │   │   └── 16
+    │   │       │           ┌── 15
+    │   │       │       ┌── 14
+    │   │       │   ┌── 13
+    │   │       └── 12
+    │   │           │   ┌── 11
+    │   │           │   │   │   ┌── 10
+    │   │           │   │   │   │   └── 9
+    │   │           │   │   └── 8
+    │   │           └── 7
+    └── 5
+        └── 4
+            └── 3
+                └── 2
+                    └── 1
+height = 10
+BST valid = true
+
+delete 9
+
+│                   ┌── 30
+│               ┌── 29
+│           ┌── 27
+│           │   │   ┌── 26
+│           │   └── 25
+│       ┌── 24
+│   ┌── 23
+│   │   │   ┌── 20
+│   │   │   │   └── 18
+│   │   │   │       └── 17
+│   │   └── 16
+│   │       │           ┌── 15
+│   │       │       ┌── 14
+│   │       │   ┌── 13
+│   │       └── 12
+│   │           └── 11
+10
+    │       ┌── 8
+    │   ┌── 7
+    └── 5
+        └── 4
+            └── 3
+                └── 2
+                    └── 1
+height = 7
+BST valid = true
+
+delete 30
+
+29
+    │   ┌── 27
+    │   │   │       ┌── 26
+    │   │   │   ┌── 25
+    │   │   └── 24
+    └── 23
+        │       ┌── 20
+        │       │   └── 18
+        │       │       └── 17
+        │   ┌── 16
+        │   │   │           ┌── 15
+        │   │   │       ┌── 14
+        │   │   │   ┌── 13
+        │   │   └── 12
+        │   │       └── 11
+        └── 10
+            │       ┌── 8
+            │   ┌── 7
+            └── 5
+                └── 4
+                    └── 3
+                        └── 2
+                            └── 1
+height = 8
+BST valid = true
+
+delete 5
+
+│   ┌── 29
+│   │   │       ┌── 27
+│   │   │       │   │       ┌── 26
+│   │   │       │   │   ┌── 25
+│   │   │       │   └── 24
+│   │   │   ┌── 23
+│   │   │   │   │   ┌── 20
+│   │   │   │   │   │   └── 18
+│   │   │   │   │   │       └── 17
+│   │   │   │   └── 16
+│   │   │   │       │           ┌── 15
+│   │   │   │       │       ┌── 14
+│   │   │   │       │   ┌── 13
+│   │   │   │       └── 12
+│   │   │   │           └── 11
+│   │   └── 10
+│   │       │   ┌── 8
+│   │       └── 7
+4
+    └── 3
+        └── 2
+            └── 1
+height = 9
+BST valid = true
+
+delete 13
+
+│   ┌── 29
+│   │   │       ┌── 27
+│   │   │       │   │       ┌── 26
+│   │   │       │   │   ┌── 25
+│   │   │       │   └── 24
+│   │   │   ┌── 23
+│   │   │   │   └── 20
+│   │   │   │       └── 18
+│   │   │   │           └── 17
+│   │   └── 16
+│   │       │   ┌── 15
+│   │       └── 14
+12
+    │       ┌── 11
+    │   ┌── 10
+    │   │   │   ┌── 8
+    │   │   └── 7
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 8
+BST valid = true
+
+delete 10
+
+│       ┌── 29
+│       │   │       ┌── 27
+│       │   │       │   │       ┌── 26
+│       │   │       │   │   ┌── 25
+│       │   │       │   └── 24
+│       │   │   ┌── 23
+│       │   │   │   └── 20
+│       │   │   │       └── 18
+│       │   │   │           └── 17
+│       │   └── 16
+│       │       │   ┌── 15
+│       │       └── 14
+│   ┌── 12
+│   │   │   ┌── 11
+│   │   └── 8
+7
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 9
+BST valid = true
+
+delete 25
+
+│   ┌── 29
+│   │   └── 27
+│   │       └── 26
+24
+    │       ┌── 23
+    │       │   └── 20
+    │       │       └── 18
+    │       │           └── 17
+    │   ┌── 16
+    │   │   │   ┌── 15
+    │   │   └── 14
+    └── 12
+        │       ┌── 11
+        │   ┌── 8
+        └── 7
+            └── 4
+                └── 3
+                    └── 2
+                        └── 1
+height = 7
+BST valid = true
+
+delete 17
+
+│       ┌── 29
+│       │   └── 27
+│       │       └── 26
+│   ┌── 24
+│   │   │   ┌── 23
+│   │   └── 20
+18
+    └── 16
+        │       ┌── 15
+        │   ┌── 14
+        └── 12
+            │       ┌── 11
+            │   ┌── 8
+            └── 7
+                └── 4
+                    └── 3
+                        └── 2
+                            └── 1
+height = 8
+BST valid = true
+
+delete 29
+
+│   ┌── 27
+│   │   └── 26
+24
+    │       ┌── 23
+    │   ┌── 20
+    └── 18
+        └── 16
+            │       ┌── 15
+            │   ┌── 14
+            └── 12
+                │       ┌── 11
+                │   ┌── 8
+                └── 7
+                    └── 4
+                        └── 3
+                            └── 2
+                                └── 1
+height = 9
+BST valid = true
+
+delete 18
+
+│       ┌── 27
+│       │   └── 26
+│   ┌── 24
+│   │   │   ┌── 23
+│   │   └── 20
+16
+    │       ┌── 15
+    │   ┌── 14
+    └── 12
+        │       ┌── 11
+        │   ┌── 8
+        └── 7
+            └── 4
+                └── 3
+                    └── 2
+                        └── 1
+height = 7
+BST valid = true
+
+delete 11
+
+│           ┌── 27
+│           │   └── 26
+│       ┌── 24
+│       │   │   ┌── 23
+│       │   └── 20
+│   ┌── 16
+│   │   │       ┌── 15
+│   │   │   ┌── 14
+│   │   └── 12
+8
+    └── 7
+        └── 4
+            └── 3
+                └── 2
+                    └── 1
+height = 6
+BST valid = true
+
+delete 12
+
+│       ┌── 27
+│       │   └── 26
+│   ┌── 24
+│   │   │   ┌── 23
+│   │   └── 20
+16
+    │       ┌── 15
+    │   ┌── 14
+    └── 8
+        └── 7
+            └── 4
+                └── 3
+                    └── 2
+                        └── 1
+height = 7
+BST valid = true
+
+delete 27
+
+│   ┌── 26
+24
+    │       ┌── 23
+    │   ┌── 20
+    └── 16
+        │       ┌── 15
+        │   ┌── 14
+        └── 8
+            └── 7
+                └── 4
+                    └── 3
+                        └── 2
+                            └── 1
+height = 8
+BST valid = true
+
+delete 8
+
+│           ┌── 26
+│       ┌── 24
+│       │   │   ┌── 23
+│       │   └── 20
+│   ┌── 16
+│   │   │   ┌── 15
+│   │   └── 14
+7
+    └── 4
+        └── 3
+            └── 2
+                └── 1
+height = 5
+BST valid = true
+
+delete 2
+
+│                   ┌── 26
+│               ┌── 24
+│               │   │   ┌── 23
+│               │   └── 20
+│           ┌── 16
+│           │   │   ┌── 15
+│           │   └── 14
+│       ┌── 7
+│   ┌── 4
+3
+    └── 1
+height = 7
+BST valid = true
+
+delete 1
+
+│                   ┌── 26
+│               ┌── 24
+│               │   │   ┌── 23
+│               │   └── 20
+│           ┌── 16
+│           │   │   ┌── 15
+│           │   └── 14
+│       ┌── 7
+│   ┌── 4
+3
+height = 7
+BST valid = true
+
+delete 4
+
+│               ┌── 26
+│           ┌── 24
+│           │   │   ┌── 23
+│           │   └── 20
+│       ┌── 16
+│       │   │   ┌── 15
+│       │   └── 14
+│   ┌── 7
+3
+height = 6
+BST valid = true
+
+delete 7
+
+│           ┌── 26
+│       ┌── 24
+│       │   │   ┌── 23
+│       │   └── 20
+│   ┌── 16
+│   │   │   ┌── 15
+│   │   └── 14
+3
+height = 5
+BST valid = true
+
+delete 15
+
+│           ┌── 26
+│       ┌── 24
+│       │   │   ┌── 23
+│       │   └── 20
+│   ┌── 16
+14
+    └── 3
+height = 5
+BST valid = true
+
+delete 26
+
+24
+    │       ┌── 23
+    │   ┌── 20
+    └── 16
+        └── 14
+            └── 3
+height = 4
+BST valid = true
+
+delete 23
+
+│   ┌── 24
+20
+    └── 16
+        └── 14
+            └── 3
+height = 4
+BST valid = true
+
+delete 14
+
+│       ┌── 24
+│   ┌── 20
+16
+    └── 3
+height = 3
+BST valid = true
+
+delete 16
+
+│       ┌── 24
+│   ┌── 20
+3
+height = 3
+BST valid = true
+
+delete 3
+
+│   ┌── 24
+20
+height = 2
+BST valid = true
+
+delete 24
+
+20
+height = 1
+BST valid = true
+
+delete 20
+
+(empty tree)
+height = 0
+BST valid = true
+
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad3$ # pozostałe zadanie były testowane dla dużych danych. Wykresy w folderze wykresy i do pokazania na zajęciach
+puding@DESKTOP-QE0385U:/tmp/Lista4tmp/zad3$ tmux capture-pane -p -S'-' -E'-' -J > lista4sprawozdanie.txt
+

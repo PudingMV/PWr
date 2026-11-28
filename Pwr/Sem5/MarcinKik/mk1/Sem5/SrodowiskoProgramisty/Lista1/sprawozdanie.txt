@@ -1,0 +1,333 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ svn export --username 283981 https://repo.cs.pwr.edu.pl/283981-dir/mk1/SrodowiskoProgramisty/Lista1 /tmp/Lista1tmp
+cd /tmp/Lista1tmp
+ls -l
+chmod +x l1z1.sh l1z2.sh l1z3.sh l1z4.sh l1z5.sh l1z6.sh
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    /tmp/Lista1tmp
+A    /tmp/Lista1tmp/l1z1.sh
+A    /tmp/Lista1tmp/l1z2.sh
+A    /tmp/Lista1tmp/l1z3.sh
+A    /tmp/Lista1tmp/l1z4.sh
+A    /tmp/Lista1tmp/l1z5.sh
+A    /tmp/Lista1tmp/l1z6.sh
+Exported revision 9.
+total 24
+-rwxr-xr-x 1 stasienk stasienk  37 Oct 19 20:22 l1z1.sh
+-rwxr-xr-x 1 stasienk stasienk 209 Oct 19 20:22 l1z2.sh
+-rwxr-xr-x 1 stasienk stasienk 234 Oct 19 20:22 l1z3.sh
+-rwxr-xr-x 1 stasienk stasienk 293 Oct 19 20:22 l1z4.sh
+-rwxr-xr-x 1 stasienk stasienk  58 Oct 19 20:22 l1z5.sh
+-rwxr-xr-x 1 stasienk stasienk 719 Oct 19 20:22 l1z6.sh
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1tmp 
+$ for s in l1z1.sh l1z2.sh l1z3.sh l1z4.sh l1z5.sh l1z6.sh; do
+    echo "### $s ###"
+    cat "$s"
+    echo
+done
+### l1z1.sh ###
+#!/bin/bash
+find "$1" -type f | sort
+
+### l1z2.sh ###
+#!/bin/bash
+export LC_ALL=C
+find "$1" -type f -print0 |
+while IFS= read -r -d '' file; do
+    tr -s '[:space:]' '\n' < "$file"
+    printf '\n'
+done |
+grep -v '^$' |
+sort |
+uniq -c |
+sed -E 's/^[[:space:]]*//'
+
+### l1z3.sh ###
+#!/bin/bash
+export LC_ALL=C
+find "$1" -type f -print0 |
+while IFS= read -r -d '' file; do
+    tr -s '[:space:]' '\n' < "$file" | grep -v '^$' | sort -u
+done |
+sort |
+uniq -c |
+sed -E 's/^[[:space:]]*([0-9]+)[[:space:]]+(.*)$/\2: \1/'
+
+### l1z4.sh ###
+#!/bin/bash
+export LC_ALL=C
+dir=$1
+find "$dir" -type f -print0 |
+while IFS= read -r -d '' file; do
+    tr -s '[:space:]' '\n' < "$file"
+    printf '\n'
+done |
+grep -v '^$' |
+sort -u |
+while IFS= read -r word; do
+    echo "${word}:"
+    grep -n -w -H -F -r --color=never -- "$word" "$dir"
+done
+
+### l1z5.sh ###
+#!/bin/bash
+find "$1" -type f -exec sed -i 's/a/A/g' {} +
+
+### l1z6.sh ###
+#!/bin/bash
+export LC_ALL=C
+find "$1" -type f | sort | while IFS= read -r file; do
+    lineno=0
+    while IFS= read -r line || [ -n "$line" ]; do
+        lineno=$((lineno + 1))
+        printf '%s\n' "$line" |
+            tr -s '[:space:]' '\n' |
+            grep -v '^$' |
+            sort |
+            uniq -c |
+            while read -r count word; do
+                if [ "$count" -gt 1 ]; then
+                    printf '%s\t%s:%s:%s\n' "$word" "$file" "$lineno" "$line"
+                fi
+            done
+    done < "$file"
+done |
+sort -s -t $'\t' -k1,1 |
+while IFS=$'\t' read -r word rest; do
+    if [ "$word" != "$prev" ]; then
+        echo "${word}:"
+        prev=$word
+    fi
+    printf '%s\n' "$rest"
+done
+
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1tmp 
+$ svn export https://repo.cs.pwr.edu.pl/info/SP/l1/a/                           
+A    a
+A    a/a
+A    a/a/b
+A    a/aa
+A    a/aa/b
+A    a/aaa
+A    a/aaa/b
+A    a/aab
+A    a/aab/b
+A    a/ab
+A    a/ab/b
+A    a/aba
+A    a/aba/b
+A    a/abb
+A    a/abb/b
+A    a/b
+A    a/b/b
+A    a/ba
+A    a/ba/b
+A    a/baa
+A    a/baa/b
+A    a/bab
+A    a/bab/b
+A    a/bb
+A    a/bb/b
+A    a/bba
+A    a/bba/b
+A    a/bbb
+A    a/bbb/b
+A    a/a/b/aab
+A    a/aa/b/aaab
+A    a/aaa/b/aaaab
+A    a/aab/b/aaabb
+A    a/ab/b/aabb
+A    a/aba/b/aabab
+A    a/abb/b/aabbb
+A    a/b/ab
+A    a/b/b/abb
+A    a/ba/b/abab
+A    a/baa/b/abaab
+A    a/bab/b/ababb
+A    a/bb/b/abbb
+A    a/bba/b/abbab
+A    a/bbb/b/abbbb
+Exported revision 29.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1tmp 
+$ ./l1z1.sh ./a
+./a/a/b/aab
+./a/aa/b/aaab
+./a/aaa/b/aaaab
+./a/aab/b/aaabb
+./a/ab/b/aabb
+./a/aba/b/aabab
+./a/abb/b/aabbb
+./a/b/ab
+./a/b/b/abb
+./a/ba/b/abab
+./a/baa/b/abaab
+./a/bab/b/ababb
+./a/bb/b/abbb
+./a/bba/b/abbab
+./a/bbb/b/abbbb
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1tmp 
+$ cat > l1-test.sh << 'EOF'
+for x in './l1z'{{2..4},6,5,2}'.sh ./a'; do
+    echo $'\n### ' ${x} $'###\n'
+    ${x}
+done
+EOF
+chmod +x l1-test.sh
+cat l1-test.sh
+./l1-test.sh
+for x in './l1z'{{2..4},6,5,2}'.sh ./a'; do
+    echo $'\n### ' ${x} $'###\n'
+    ${x}
+done
+
+###  ./l1z2.sh ./a ###
+
+10 a
+3 aa
+1 aaa
+1 aaaab
+1 aaabb
+2 aab
+1 aabab
+1 aabbb
+6 ab
+1 aba
+1 abaab
+1 ababb
+2 abb
+1 abbab
+1 abbbb
+10 b
+1 bab
+3 bb
+1 bbb
+
+###  ./l1z3.sh ./a ###
+
+a: 7
+aa: 3
+aaa: 1
+aaaab: 1
+aaabb: 1
+aab: 2
+aabab: 1
+aabbb: 1
+ab: 5
+aba: 1
+abaab: 1
+ababb: 1
+abb: 2
+abbab: 1
+abbbb: 1
+b: 7
+bab: 1
+bb: 3
+bbb: 1
+
+###  ./l1z4.sh ./a ###
+
+a:
+./a/b/b/abb:2:a b b
+./a/b/b/abb:3:a  bb
+./a/b/ab:1:a   b
+./a/aa/b/aaab:3:a aab
+./a/ab/b/aabb:3:a abb
+./a/ba/b/abab:3:a bab
+./a/a/b/aab:2:a a b
+./a/a/b/aab:3:a  ab
+./a/bb/b/abbb:3:a bbb
+aa:
+./a/aa/b/aaab:2:aa ab
+./a/ab/b/aabb:2:aa bb
+./a/a/b/aab:1:aa  b
+aaa:
+./a/aa/b/aaab:1:aaa b
+aaaab:
+./a/aaa/b/aaaab:1:aaaab
+aaabb:
+./a/aab/b/aaabb:1:aaabb
+aab:
+./a/aa/b/aaab:3:a aab
+./a/ab/b/aabb:1:aab b
+aabab:
+./a/aba/b/aabab:1:aabab
+aabbb:
+./a/abb/b/aabbb:1:aabbb
+ab:
+./a/b/b/abb:1:ab  b
+./a/aa/b/aaab:2:aa ab
+./a/ba/b/abab:2:ab ab
+./a/a/b/aab:3:a  ab
+./a/bb/b/abbb:2:ab bb
+aba:
+./a/ba/b/abab:1:aba b
+abaab:
+./a/baa/b/abaab:1:abaab
+ababb:
+./a/bab/b/ababb:1:ababb
+abb:
+./a/ab/b/aabb:3:a abb
+./a/bb/b/abbb:1:abb b
+abbab:
+./a/bba/b/abbab:1:abbab
+abbbb:
+./a/bbb/b/abbbb:1:abbbb
+b:
+./a/b/b/abb:1:ab  b
+./a/b/b/abb:2:a b b
+./a/b/ab:1:a   b
+./a/aa/b/aaab:1:aaa b
+./a/ab/b/aabb:1:aab b
+./a/ba/b/abab:1:aba b
+./a/a/b/aab:1:aa  b
+./a/a/b/aab:2:a a b
+./a/bb/b/abbb:1:abb b
+bab:
+./a/ba/b/abab:3:a bab
+bb:
+./a/b/b/abb:3:a  bb
+./a/ab/b/aabb:2:aa bb
+./a/bb/b/abbb:2:ab bb
+bbb:
+./a/bb/b/abbb:3:a bbb
+
+###  ./l1z6.sh ./a ###
+
+a:
+./a/a/b/aab:2:a a b
+ab:
+./a/ba/b/abab:2:ab ab
+b:
+./a/b/b/abb:2:a b b
+
+###  ./l1z5.sh ./a ###
+
+
+###  ./l1z2.sh ./a ###
+
+10 A
+3 AA
+1 AAA
+1 AAAAb
+1 AAAbb
+2 AAb
+1 AAbAb
+1 AAbbb
+6 Ab
+1 AbA
+1 AbAAb
+1 AbAbb
+2 Abb
+1 AbbAb
+1 Abbbb
+10 b
+1 bAb
+3 bb
+1 bbb
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1tmp 
+$ tmux capture-pane -p -S'-' -E'-' -J > my-log
+

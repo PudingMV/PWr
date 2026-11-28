@@ -1,3 +1,0 @@
-model,validation_accuracy,best_params
-Random Forest,0.6750663129973474,"{'classifier__max_depth': None, 'classifier__n_estimators': 500, 'tfidf__max_features': 100000, 'tfidf__stop_words': 'english'}"
-KNN,0.1873342175066313,"{'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'tfidf__max_features': 10000, 'tfidf__stop_words': None}"

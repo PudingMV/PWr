@@ -54,11 +54,7 @@ class Layer:
         self.InitialRandomWeights()
 
 
-
-    # ==========================
     # Forward pass
-    # ==========================
-
     def CalculateOutputs(
         self,
         inputs,
@@ -102,10 +98,7 @@ class Layer:
 
 
 
-    # ==========================
-    # Activation functions
-    # ==========================
-
+    # Activation functions - ReLU and linear
     def ActivationFunction(self, x):
 
         if self.activation == "relu":
@@ -152,10 +145,7 @@ class Layer:
 
 
 
-    # ==========================
-    # Cost (kept for compatibility)
-    # ==========================
-
+    # Cost - MSE
     def NodeCost(self, outputActivation, expectedOutput):
 
         error = outputActivation - expectedOutput
@@ -173,13 +163,8 @@ class Layer:
 
 
 
-    # ==========================
-    # Initialization
-    # ==========================
-
+    # Initialization - He initialization for ReLU
     def InitialRandomWeights(self):
-
-        # He initialization for ReLU
 
         self.weights = np.random.normal(
             0,
@@ -196,10 +181,7 @@ class Layer:
 
 
 
-    # ==========================
-    # Gradient update
-    # ==========================
-
+    # Gradient update - backpropagation
     def UpdateGradients(self, nodeValues):
 
       nodeValues = np.asarray(nodeValues)
@@ -214,10 +196,7 @@ class Layer:
 
 
 
-    # ==========================
-    # Apply update
-    # ==========================
-
+    # Apply update - SGD
     def ApplyGradient(self, learnRate, batchSize):
 
         self.weights -= (
@@ -235,11 +214,12 @@ class Layer:
 
 
         # reset gradients
-
         self.costGradientW.fill(0)
 
         self.costGradientB.fill(0)
 
+
+    # Apply update - Adam optimizer
     def ApplyAdam(self, learnRate, batchSize):
 
       gW = self.costGradientW / batchSize
@@ -303,7 +283,6 @@ class Layer:
 
       
       # reset gradients
-
       self.costGradientW.fill(0)
 
       self.costGradientB.fill(0)

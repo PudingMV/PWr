@@ -1,0 +1,1369 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ # Szymon Stasieńko 283981
+# Lista 3, zadanie 1 — wlasny podprogram w app_1 (repozytorium p-1)
+
+export ME=283981
+export P1=https://repo.cs.pwr.edu.pl/p-1
+export WC=$HOME/PWr/Pwr/Sem5/MarcinKik/app1-283981
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ # struktura projektu i ostatnie zmiany
+svn list --username "$ME" "$P1/app_1"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+branches/
+tags/
+trunk/
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn list --username "$ME" "$P1/app_1/trunk"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/trunk'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn list --username "$ME" "$P1/app_1/trunk"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+README
+main.c
+makefile
+program.h
+program_usage.c
+s0_podprogram.c
+s279786_podprogram.c
+s282210_podprogram.c
+s283939_podprogram.c
+s283942_podprogram.c
+s283943_podprogram.c
+s283950_podprogram.c
+s283954_podprogram.c
+s283972_podprogram.c
+s283986_podprogram.c
+s283991_podprogram.c
+s283992_podprogram.c
+s283993_podprogram.c
+s284012_podprogram.c
+s999_podprogram.c
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn log -l 10 --username "$ME" "$P1/app_1/trunk"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r102 | 283954 | 2026-11-14 20:15:59 +0100 (Sat, 14 Nov 2026) | 1 line
+
+Zreintegrowano 283954 z trunk
+------------------------------------------------------------------------
+r96 | 284012 | 2026-11-14 19:03:19 +0100 (Sat, 14 Nov 2026) | 1 line
+
+284012: reintegracja galezi 284012 do trunk
+------------------------------------------------------------------------
+r90 | 283991 | 2026-11-14 18:47:28 +0100 (Sat, 14 Nov 2026) | 1 line
+
+Reintegracja galezi 283991 do trunk, rozwiazanie konfliktow
+------------------------------------------------------------------------
+r87 | 283993 | 2026-11-14 18:36:38 +0100 (Sat, 14 Nov 2026) | 1 line
+
+Reintegracja galezi do trunk
+------------------------------------------------------------------------
+r76 | 283950 | 2026-11-14 16:39:41 +0100 (Sat, 14 Nov 2026) | 1 line
+
+Reintegracja galezi 283950 do trunk (podprogram NWD)
+------------------------------------------------------------------------
+r70 | 283972 | 2026-11-13 21:13:58 +0100 (Fri, 13 Nov 2026) | 1 line
+
+Reintegracja galezi 283972 do trunka 
+------------------------------------------------------------------------
+r63 | 283986 | 2026-11-12 22:19:55 +0100 (Thu, 12 Nov 2026) | 1 line
+
+Reintegracja galezi 283986 do trunk
+------------------------------------------------------------------------
+r57 | 283943 | 2026-11-12 15:13:41 +0100 (Thu, 12 Nov 2026) | 1 line
+
+Reintegracja galezi 283943
+------------------------------------------------------------------------
+r54 | 282210 | 2026-11-12 12:12:36 +0100 (Thu, 12 Nov 2026) | 1 line
+
+Ustawienie MIME UTF-8 dla modulu 282210
+------------------------------------------------------------------------
+r50 | 282210 | 2026-11-12 12:10:43 +0100 (Thu, 12 Nov 2026) | 1 line
+
+Reintegracja gałęzi 282210 do trunk - dodano podprogram s282210
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ # zasady: README, naglowek, main
+svn cat --username "$ME" "$P1/app_1/trunk/README"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/trunk/README'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn cat --username "$ME" "$P1/app_1/trunk/README"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Ten plik README utworzony, żeby studenci mogli umieszczać 
+tu opisy działania swoich podprogramów.
+
+
+Wywołanie programu:
+
+   program ARG
+
+Dla poszczególnych wartości ARG program działa następująco:
+
+    283992 - wczytuje nieujemną liczbę całkowitą i wypisuje ją w systemie piątkowym;
+         0 - wyświetla ogólny opis działania podprogramów;
+       999 - wczytuje liczbę i drukuje jej kwadrat;
+    284012 - wczytuje nieujemną liczbę całkowitą i wypisuje ją w systemie dwójkowym;
+    283942 - wczytuje liczbę i drukuje wszystkie jej dzielniki.
+    279786 - wczytuje liczbę i sprawdza, czy jest pierwsza;
+    283939 - wczytuje liczby całkowite i wypisuje minimum, maksimum, średnią i medianę;
+    282210 - wczytuje liczbę n i tworzy odwrócone drzewo geneaologiczne seg-faultow głębokości n
+    283943 - wczytuje liczbę całkowitą nieujemną i sprawdza, czy jest palindromem;
+    283986 - wczytuje liczbe calkowita i oblicza sume jej cyfr;
+    283972 - wczytuje liczbę n i wypisuje n-ty wyraz ciągu Fibonacciego;
+    283950 - wczytuje dwie liczby całkowite i wypisuje ich największy wspólny dzielnik (NWD);
+    283954 - wczytuje liczby dodatnią i wypisuje dla niej wynik funkcji Eulera (liczbę liczb względnie pierwszych z nią);
+    283991 - wczytuje liczbe calkowita od 0 do 20 i oblicza jej silnie;
+    283993 - wczytuje nieujemną liczbę całkowitą n i wypisuje sumę liczb od 1 do n;
+
+Dodatkowo, po zreintegrowaniu swojej gałęzi do trunk-a student ma utworzyć 
+w katalogu: 
+
+^/app_1/tags
+
+własnego taga tej wersji o nazwie: v_<nr_indeksu>
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn cat --username "$ME" "$P1/app_1/trunk/program.h"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/trunk/program.h'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn cat --username "$ME" "$P1/app_1/trunk/program.h"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+
+
+/* deklaracje funkcji używanych w programie */
+void program_usage( );
+
+
+/* tu studenci mogą deklarować własne funkcje.
+   Wszystkie nazwy funkcji studenta o numerze indeksu NNNNNN
+   powinny rozpoczynać się od przedrostka sNNNNNN_
+   aby nie kolidowały z nazwami funkcji innych studentów */
+
+void s0_podprogram(); /* funkcja studenta 0 */
+void s999_podprogram(); /* funkcja studenta 999 */
+void s283942_podprogram(); /* funkcja studenta 283942 */
+void s279786_podprogram(); /* funkcja studenta 279786 */
+void s282210_podprogram(void); /* funkcja studenta 282210 */
+void s283992_podprogram(void); /* Piotr Korpus, 283992 */
+void s283939_podprogram(void); /* funkcja studenta 283939 */
+void s283943_podprogram(); /* funkcja studenta 283943 */
+void s283986_podprogram(void); /* funkcja studenta 283986 */
+void s283972_podprogram(void); /* funkcja studenta 283972 */
+void s283950_podprogram(void); /* funkcja studenta 283950 */
+void s283991_podprogram(void); /* funkcja studenta 283991 */
+void s283993_podprogram(void); /* funkcja studenta 283993 */
+void s284012_podprogram(void); /* funkcja studenta 284012 */
+void s283954_podprogram(void); /* funkcja studenta 284012 */
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ # jak zrobil to Sztuczny Student 999
+svn log -v --username "$ME" "$P1/app_1/branches/999"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r13 | mk1 | 2024-10-29 13:45:35 +0100 (Tue, 29 Oct 2024) | 2 lines
+Changed paths:
+   M /app_1/branches/999/README
+   M /app_1/branches/999/main.c
+   M /app_1/branches/999/makefile
+   M /app_1/branches/999/program.h
+   M /app_1/branches/999/program_usage.c
+   M /app_1/branches/999/s0_podprogram.c
+   M /app_1/branches/999/s999_podprogram.c
+   M /app_1/tags/v_999/README
+   M /app_1/tags/v_999/main.c
+   M /app_1/tags/v_999/makefile
+   M /app_1/tags/v_999/program.h
+   M /app_1/tags/v_999/program_usage.c
+   M /app_1/tags/v_999/s0_podprogram.c
+   M /app_1/tags/v_999/s999_podprogram.c
+   M /app_1/trunk/README
+   M /app_1/trunk/main.c
+   M /app_1/trunk/makefile
+   M /app_1/trunk/program.h
+   M /app_1/trunk/program_usage.c
+   M /app_1/trunk/s0_podprogram.c
+   M /app_1/trunk/s999_podprogram.c
+
+wykonano: `svn propset svn:mime-type 'text/plain;charset=utf-8' $(find app_1/ -type f )`
+
+------------------------------------------------------------------------
+r9 | 999 | 2016-10-24 13:50:09 +0200 (Mon, 24 Oct 2016) | 2 lines
+Changed paths:
+   M /app_1/branches/999/README
+
+999 wprowadza opis swojego podprogramu do README - ostateczna wersja jego gałęzi 
+
+------------------------------------------------------------------------
+r8 | 999 | 2016-10-24 13:46:37 +0200 (Mon, 24 Oct 2016) | 2 lines
+Changed paths:
+   M /app_1/branches/999
+   M /app_1/branches/999/README
+
+999 ponownie synchronizuje swoją gałąź z trunk 
+
+------------------------------------------------------------------------
+r5 | 999 | 2016-10-24 13:37:15 +0200 (Mon, 24 Oct 2016) | 3 lines
+Changed paths:
+   M /app_1/branches/999/main.c
+   M /app_1/branches/999/makefile
+   M /app_1/branches/999/program.h
+   A /app_1/branches/999/s999_podprogram.c (from /app_1/branches/999/s0_podprogram.c:3)
+
+999 zaimplementował swoją procedurę
+
+
+------------------------------------------------------------------------
+r4 | 999 | 2016-10-24 13:21:53 +0200 (Mon, 24 Oct 2016) | 3 lines
+Changed paths:
+   M /app_1/branches/999
+   A /app_1/branches/999/README (from /app_1/trunk/README:3)
+
+999 synchronizuje swoją gałąź z trunk
+
+
+------------------------------------------------------------------------
+r2 | 999 | 2016-10-17 16:01:19 +0200 (Mon, 17 Oct 2016) | 1 line
+Changed paths:
+   A /app_1/branches/999 (from /app_1/trunk:1)
+
+student 999 tworzy własną gałąź https://156.17.7.16/svn/lab/piaskownica/app_1/branches/999
+------------------------------------------------------------------------
+r1 | admin | 2016-10-17 14:28:36 +0200 (Mon, 17 Oct 2016) | 3 lines
+Changed paths:
+   M /
+   A /app_1
+   A /app_1/branches
+   A /app_1/trunk
+   A /app_1/trunk/main.c
+   A /app_1/trunk/makefile
+   A /app_1/trunk/program.h
+   A /app_1/trunk/program_usage.c
+   A /app_1/trunk/s0_podprogram.c
+
+początkowa wersja projektu.
+
+
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn cat --username "$ME" "$P1/app_1/trunk/s999_podprogram.c"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+#include "program.h"
+
+void s999_podprogram()
+{
+
+  printf("Student Sztuczny nr indeksu: 999\n");
+  printf("Program wczytuje liczbę całkowitą i drukuje jej kwadrat\n");
+  int x;
+  printf("Podaj liczbę x: ");
+  scanf("%d", &x);
+
+  printf("Liczba x do kwadratu wynosi: %d\n", x*x);
+
+}
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ # wlasna galaz w ^/app_1/branches
+svn copy --username "$ME" "$P1/app_1/trunk" "$P1/app_1/branches/$ME" \
+  -m "galaz $ME: podprogram s${ME}_podprogram"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/trunk'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ svn copy --username "$ME" "$P1/app_1/trunk" "$P1/app_1/branches/$ME"   -m "galaz $ME: podprogram s${ME}_podprogram"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Committing transaction...
+Committed revision 105.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ # kopia robocza galezi
+rm -rf "$WC"
+svn checkout --username "$ME" "$P1/app_1/branches/$ME" "$WC"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    app1-283981/README
+A    app1-283981/main.c
+A    app1-283981/makefile
+A    app1-283981/program.h
+A    app1-283981/s283954_podprogram.c
+A    app1-283981/s284012_podprogram.c
+A    app1-283981/s283991_podprogram.c
+A    app1-283981/s283993_podprogram.c
+A    app1-283981/s283950_podprogram.c
+A    app1-283981/s283972_podprogram.c
+A    app1-283981/s283986_podprogram.c
+A    app1-283981/s283943_podprogram.c
+A    app1-283981/s282210_podprogram.c
+A    app1-283981/s283939_podprogram.c
+A    app1-283981/s283992_podprogram.c
+A    app1-283981/s279786_podprogram.c
+A    app1-283981/s283942_podprogram.c
+A    app1-283981/program_usage.c
+A    app1-283981/s0_podprogram.c
+A    app1-283981/s999_podprogram.c
+ U   app1-283981
+Checked out revision 105.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik (master >)
+$ cd "$WC"
+pwd
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/app1-283981
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn info
+Path: .
+Working Copy Root Path: /home/stasienk/PWr/Pwr/Sem5/MarcinKik/app1-283981
+URL: https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981
+Relative URL: ^/app_1/branches/283981
+Repository Root: https://repo.cs.pwr.edu.pl/p-1
+Repository UUID: f30cc02a-8a95-4aea-9d77-72e2b53cafb2
+Revision: 105
+Node Kind: directory
+Schedule: normal
+Last Changed Author: 283981
+Last Changed Rev: 105
+Last Changed Date: 2026-11-14 23:13:53 +0100 (Sat, 14 Nov 2026)
+
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ ls
+README     program_usage.c       s283939_podprogram.c  s283954_podprogram.c  s283992_podprogram.c
+main.c     s0_podprogram.c       s283942_podprogram.c  s283972_podprogram.c  s283993_podprogram.c
+makefile   s279786_podprogram.c  s283943_podprogram.c  s283986_podprogram.c  s284012_podprogram.c
+program.h  s282210_podprogram.c  s283950_podprogram.c  s283991_podprogram.c  s999_podprogram.c
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # zmiany na galezi
+cd "$WC"
+pwd
+svn add s283981_podprogram.c
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/app1-283981
+A         s283981_podprogram.c
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn propset svn:mime-type 'text/plain;charset=utf-8' s283981_podprogram.c
+property 'svn:mime-type' set on 's283981_podprogram.c'
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn status
+M       README
+M       main.c
+M       makefile
+M       program.h
+A       s283981_podprogram.c
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn diff
+Index: README
+===================================================================
+--- README      (revision 105)
++++ README      (working copy)
+@@ -23,6 +23,7 @@
+     283954 - wczytuje liczby dodatnią i wypisuje dla niej wynik funkcji Eulera (liczbę liczb względnie pierwszych z nią);
+     283991 - wczytuje liczbe calkowita od 0 do 20 i oblicza jej silnie;
+     283993 - wczytuje nieujemną liczbę całkowitą n i wypisuje sumę liczb od 1 do n;
++    283981 - wczytuje nieujemną liczbę całkowitą i wypisuje ją w systemie szesnastkowym;
+ 
+ Dodatkowo, po zreintegrowaniu swojej gałęzi do trunk-a student ma utworzyć 
+ w katalogu: 
+Index: main.c
+===================================================================
+--- main.c      (revision 105)
++++ main.c      (working copy)
+@@ -58,6 +58,9 @@
+       case 284012:
+         s284012_podprogram(); // podprogram studenta o numerze indeksu 284012
+         break;
++      case 283981:
++        s283981_podprogram(); // podprogram studenta o numerze indeksu 283981
++        break;
+       default:
+              printf("\nStudent o numerze indeksu %d nie wykonał jeszcze zadania\n\n",idx); 
+         break;
+Index: makefile
+===================================================================
+--- makefile    (revision 105)
++++ makefile    (working copy)
+@@ -9,7 +9,8 @@
+                   s283986_podprogram.o \
+                  s283943_podprogram.o \
+                  s283993_podprogram.o \
+-                 s283954_podprogram.o
++                 s283954_podprogram.o \
++                 s283981_podprogram.o
+ 
+ program : $(objects)
+        cc -o program $(objects)
+@@ -33,6 +34,8 @@
+ 
+ s283993_podprogram.o : program.h
+ 
++s283981_podprogram.o : program.h
++
+ .PHONY : clean
+ 
+ clean : 
+Index: program.h
+===================================================================
+--- program.h   (revision 105)
++++ program.h   (working copy)
+@@ -27,3 +27,4 @@
+ void s283993_podprogram(void); /* funkcja studenta 283993 */
+ void s284012_podprogram(void); /* funkcja studenta 284012 */
+ void s283954_podprogram(void); /* funkcja studenta 284012 */
++void s283981_podprogram(void); /* funkcja studenta 283981 */
+Index: s283981_podprogram.c
+===================================================================
+--- s283981_podprogram.c        (nonexistent)
++++ s283981_podprogram.c        (working copy)
+@@ -0,0 +1,34 @@
++#include "program.h"
++
++void s283981_podprogram(void)
++{
++  unsigned int n, x;
++  char cyfry[8];
++  int i, len;
++
++  printf("Student Szymon Stasieńko, nr indeksu 283981\n");
++  printf("Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.\n");
++  printf("Podaj liczbe n: ");
++
++  if (scanf("%u", &n) != 1) {
++    printf("Blad: oczekiwano nieujemnej liczby calkowitej.\n");
++    return;
++  }
++
++  if (n == 0) {
++    printf("0 = 0x0\n");
++    return;
++  }
++
++  x = n;
++  len = 0;
++  while (x > 0) {
++    cyfry[len++] = "0123456789ABCDEF"[x % 16];
++    x /= 16;
++  }
++
++  printf("%u = 0x", n);
++  for (i = len - 1; i >= 0; i--)
++    putchar(cyfry[i]);
++  printf("\n");
++}
+\ No newline at end of file
+
+Property changes on: s283981_podprogram.c
+___________________________________________________________________
+Added: svn:mime-type
+## -0,0 +1 ##
++text/plain;charset=utf-8
+\ No newline at end of property
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ cat s283981_podprogram.c
+#include "program.h"
+
+void s283981_podprogram(void)
+{
+  unsigned int n, x;
+  char cyfry[8];
+  int i, len;
+
+  printf("Student Szymon Stasieńko, nr indeksu 283981\n");
+  printf("Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.\n");
+  printf("Podaj liczbe n: ");
+
+  if (scanf("%u", &n) != 1) {
+    printf("Blad: oczekiwano nieujemnej liczby calkowitej.\n");
+    return;
+  }
+
+  if (n == 0) {
+    printf("0 = 0x0\n");
+    return;
+  }
+
+  x = n;
+  len = 0;
+  while (x > 0) {
+    cyfry[len++] = "0123456789ABCDEF"[x % 16];
+    x /= 16;
+  }
+
+  printf("%u = 0x", n);
+  for (i = len - 1; i >= 0; i--)
+    putchar(cyfry[i]);
+  printf("\n");
+}stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # kompilacja i test na galezi
+make
+echo 255 | ./program 283981
+echo 10 | ./program 283981
+echo 0 | ./program 283981
+echo 7 | ./program 999
+./program 0
+make clean
+svn status
+cc    -c -o s283991_podprogram.o s283991_podprogram.c
+cc    -c -o s283950_podprogram.o s283950_podprogram.c
+cc    -c -o s283972_podprogram.o s283972_podprogram.c
+cc    -c -o s283992_podprogram.o s283992_podprogram.c
+cc    -c -o main.o main.c
+cc    -c -o program_usage.o program_usage.c
+cc    -c -o s0_podprogram.o s0_podprogram.c
+cc    -c -o s284012_podprogram.o s284012_podprogram.c
+cc    -c -o s999_podprogram.o s999_podprogram.c
+cc    -c -o s283942_podprogram.o s283942_podprogram.c
+cc    -c -o s279786_podprogram.o s279786_podprogram.c
+cc    -c -o s283939_podprogram.o s283939_podprogram.c
+cc    -c -o s282210_podprogram.o s282210_podprogram.c
+cc    -c -o s283986_podprogram.o s283986_podprogram.c
+cc    -c -o s283943_podprogram.o s283943_podprogram.c
+cc    -c -o s283993_podprogram.o s283993_podprogram.c
+cc    -c -o s283954_podprogram.o s283954_podprogram.c
+cc    -c -o s283981_podprogram.o s283981_podprogram.c
+cc -o program s283991_podprogram.o s283950_podprogram.o s283972_podprogram.o s283992_podprogram.o main.o program_usage.o s0_podprogram.o s284012_podprogram.o s999_podprogram.o s283942_podprogram.o s279786_podprogram.o s283939_podprogram.o s282210_podprogram.o s283986_podprogram.o s283943_podprogram.o s283993_podprogram.o s283954_podprogram.o s283981_podprogram.o
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 255 = 0xFF
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 10 = 0xA
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 0 = 0x0
+Student Sztuczny nr indeksu: 999
+Program wczytuje liczbę całkowitą i drukuje jej kwadrat
+Podaj liczbę x: Liczba x do kwadratu wynosi: 49
+
+
+To jest tylko szablon przykładowego rozwiązania.
+
+Na początku podprogram ma wydrukować imię, nazwisko i numer indeksu studenta
+oraz krótkie wyjaśnienie co dany podprogram robi wraz z instrukcją obsługi,
+następnie wczytać ze standardowego wejścia dane wejściowe i wydrukować wynik
+
+rm *.o program
+M       README
+M       main.c
+M       makefile
+M       program.h
+A       s283981_podprogram.c
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn commit --username "$ME" -m "s${ME}_podprogram: zapis szesnastkowy"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Commit failed (details follow):
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn commit --username "$ME" -m "s${ME}_podprogram: zapis szesnastkowy"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        README
+Sending        main.c
+Sending        makefile
+Sending        program.h
+Adding         s283981_podprogram.c
+Transmitting file data .....done
+Committing transaction...
+Committed revision 106.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # synchronizacja galezi z trunk
+cd "$WC"
+pwd
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/app1-283981
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn update --username "$ME"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn update --username "$ME"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn update --username "$ME"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn update --username "$ME"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn update --username "$ME"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 106.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn status
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn merge --accept postpone --username "$ME" ^/app_1/trunk                                                                    
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+--- Recording mergeinfo for merge of r105 through r106 into '.':
+ U   .
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn status
+ M      .
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # test po synchronizacji
+make
+echo 255 | ./program 283981
+echo 7 | ./program 999
+make clean
+cc    -c -o s283991_podprogram.o s283991_podprogram.c
+cc    -c -o s283950_podprogram.o s283950_podprogram.c
+cc    -c -o s283972_podprogram.o s283972_podprogram.c
+cc    -c -o s283992_podprogram.o s283992_podprogram.c
+cc    -c -o main.o main.c
+cc    -c -o program_usage.o program_usage.c
+cc    -c -o s0_podprogram.o s0_podprogram.c
+cc    -c -o s284012_podprogram.o s284012_podprogram.c
+cc    -c -o s999_podprogram.o s999_podprogram.c
+cc    -c -o s283942_podprogram.o s283942_podprogram.c
+cc    -c -o s279786_podprogram.o s279786_podprogram.c
+cc    -c -o s283939_podprogram.o s283939_podprogram.c
+cc    -c -o s282210_podprogram.o s282210_podprogram.c
+cc    -c -o s283986_podprogram.o s283986_podprogram.c
+cc    -c -o s283943_podprogram.o s283943_podprogram.c
+cc    -c -o s283993_podprogram.o s283993_podprogram.c
+cc    -c -o s283954_podprogram.o s283954_podprogram.c
+cc    -c -o s283981_podprogram.o s283981_podprogram.c
+cc -o program s283991_podprogram.o s283950_podprogram.o s283972_podprogram.o s283992_podprogram.o main.o program_usage.o s0_podprogram.o s284012_podprogram.o s999_podprogram.o s283942_podprogram.o s279786_podprogram.o s283939_podprogram.o s282210_podprogram.o s283986_podprogram.o s283943_podprogram.o s283993_podprogram.o s283954_podprogram.o s283981_podprogram.o
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 255 = 0xFF
+Student Sztuczny nr indeksu: 999
+Program wczytuje liczbę całkowitą i drukuje jej kwadrat
+Podaj liczbę x: Liczba x do kwadratu wynosi: 49
+rm *.o program
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn commit --username "$ME" -m "synchronizacja galezi $ME z trunk"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Commit failed (details follow):
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn commit --username "$ME" -m "synchronizacja galezi $ME z trunk"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        .
+Committing transaction...
+Committed revision 107.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # rewizje z trunk scalone do mojej galezi
+svn mergeinfo --show-revs merged --username "$ME" \
+  "$P1/app_1/trunk" "$P1/app_1/branches/$ME"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # rewizje z trunk jeszcze nie scalone (pusto = galaz aktualna)
+svn mergeinfo --show-revs eligible --username "$ME" \
+  "$P1/app_1/trunk" "$P1/app_1/branches/$ME"
+svn propget svn:mergeinfo --username "$ME" "$P1/app_1/branches/$ME"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/branches/283981'
+svn: E000104: Error running context: Connection reset by peer
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+/app_1/branches/279786:22-24
+/app_1/branches/282210:45-49
+/app_1/branches/283939:36-38
+/app_1/branches/283942:14-18
+/app_1/branches/283943:56
+/app_1/branches/283950:73-75
+/app_1/branches/283954:99-101
+/app_1/branches/283972:66-69
+/app_1/branches/283986:60-62
+/app_1/branches/283992:28-32
+/app_1/branches/284012:93-95
+/app_1/branches/999:2-9
+/app_1/branches/branch_283993:81-85
+/app_1/branches/s283991:82-86
+/app_1/trunk:105-106
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ svn mergeinfo --show-revs eligible --username "$ME"   "$P1/app_1/trunk" "$P1/app_1/branches/$ME"                                   
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ # swieza kopia trunk
+rm -rf /tmp/app1-trunk
+svn checkout --username "$ME" "$P1/app_1/trunk" /tmp/app1-trunk
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    /tmp/app1-trunk/README
+A    /tmp/app1-trunk/main.c
+A    /tmp/app1-trunk/makefile
+A    /tmp/app1-trunk/program.h
+A    /tmp/app1-trunk/s283954_podprogram.c
+A    /tmp/app1-trunk/s284012_podprogram.c
+A    /tmp/app1-trunk/s283991_podprogram.c
+A    /tmp/app1-trunk/s283993_podprogram.c
+A    /tmp/app1-trunk/s283950_podprogram.c
+A    /tmp/app1-trunk/s283972_podprogram.c
+A    /tmp/app1-trunk/s283986_podprogram.c
+A    /tmp/app1-trunk/s283943_podprogram.c
+A    /tmp/app1-trunk/s282210_podprogram.c
+A    /tmp/app1-trunk/s283939_podprogram.c
+A    /tmp/app1-trunk/s283992_podprogram.c
+A    /tmp/app1-trunk/s279786_podprogram.c
+A    /tmp/app1-trunk/s283942_podprogram.c
+A    /tmp/app1-trunk/program_usage.c
+A    /tmp/app1-trunk/s0_podprogram.c
+A    /tmp/app1-trunk/s999_podprogram.c
+ U   /tmp/app1-trunk
+Checked out revision 107.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/app1-283981 (master >)
+$ cd /tmp/app1-trunk
+pwd
+/tmp/app1-trunk
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # reintegracja galezi do trunk
+svn merge --accept postpone --username "$ME" ^/app_1/branches/$ME
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+--- Merging r105 through r107 into '.':
+U    README
+U    main.c
+U    makefile
+U    program.h
+A    s283981_podprogram.c
+ U   .
+--- Recording mergeinfo for merge of r105 through r107 into '.':
+ U   .
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn status
+ M      .
+M       README
+M       main.c
+M       makefile
+M       program.h
+A  +    s283981_podprogram.c
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn dif
+Unknown subcommand: 'dif'
+Type 'svn help' for usage.
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn diff
+Index: README
+===================================================================
+--- README      (revision 107)
++++ README      (working copy)
+@@ -23,6 +23,7 @@
+     283954 - wczytuje liczby dodatnią i wypisuje dla niej wynik funkcji Eulera (liczbę liczb względnie pierwszych z nią);
+     283991 - wczytuje liczbe calkowita od 0 do 20 i oblicza jej silnie;
+     283993 - wczytuje nieujemną liczbę całkowitą n i wypisuje sumę liczb od 1 do n;
++    283981 - wczytuje nieujemną liczbę całkowitą i wypisuje ją w systemie szesnastkowym;
+ 
+ Dodatkowo, po zreintegrowaniu swojej gałęzi do trunk-a student ma utworzyć 
+ w katalogu: 
+Index: main.c
+===================================================================
+--- main.c      (revision 107)
++++ main.c      (working copy)
+@@ -58,6 +58,9 @@
+       case 284012:
+         s284012_podprogram(); // podprogram studenta o numerze indeksu 284012
+         break;
++      case 283981:
++        s283981_podprogram(); // podprogram studenta o numerze indeksu 283981
++        break;
+       default:
+              printf("\nStudent o numerze indeksu %d nie wykonał jeszcze zadania\n\n",idx); 
+         break;
+Index: makefile
+===================================================================
+--- makefile    (revision 107)
++++ makefile    (working copy)
+@@ -9,7 +9,8 @@
+                   s283986_podprogram.o \
+                  s283943_podprogram.o \
+                  s283993_podprogram.o \
+-                 s283954_podprogram.o
++                 s283954_podprogram.o \
++                 s283981_podprogram.o
+ 
+ program : $(objects)
+        cc -o program $(objects)
+@@ -33,6 +34,8 @@
+ 
+ s283993_podprogram.o : program.h
+ 
++s283981_podprogram.o : program.h
++
+ .PHONY : clean
+ 
+ clean : 
+Index: program.h
+===================================================================
+--- program.h   (revision 107)
++++ program.h   (working copy)
+@@ -27,3 +27,4 @@
+ void s283993_podprogram(void); /* funkcja studenta 283993 */
+ void s284012_podprogram(void); /* funkcja studenta 284012 */
+ void s283954_podprogram(void); /* funkcja studenta 284012 */
++void s283981_podprogram(void); /* funkcja studenta 283981 */
+Index: s283981_podprogram.c
+===================================================================
+Index: .
+===================================================================
+--- .   (revision 107)
++++ .   (working copy)
+
+Property changes on: .
+___________________________________________________________________
+Modified: svn:mergeinfo
+## -0,0 +0,1 ##
+   Merged /app_1/branches/283981:r105-107
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # test przed commitem
+make
+echo 255 | ./program 283981
+echo 7 | ./program 999
+./program 0
+make clean
+cc    -c -o s283991_podprogram.o s283991_podprogram.c
+cc    -c -o s283950_podprogram.o s283950_podprogram.c
+cc    -c -o s283972_podprogram.o s283972_podprogram.c
+cc    -c -o s283992_podprogram.o s283992_podprogram.c
+cc    -c -o main.o main.c
+cc    -c -o program_usage.o program_usage.c
+cc    -c -o s0_podprogram.o s0_podprogram.c
+cc    -c -o s284012_podprogram.o s284012_podprogram.c
+cc    -c -o s999_podprogram.o s999_podprogram.c
+cc    -c -o s283942_podprogram.o s283942_podprogram.c
+cc    -c -o s279786_podprogram.o s279786_podprogram.c
+cc    -c -o s283939_podprogram.o s283939_podprogram.c
+cc    -c -o s282210_podprogram.o s282210_podprogram.c
+cc    -c -o s283986_podprogram.o s283986_podprogram.c
+cc    -c -o s283943_podprogram.o s283943_podprogram.c
+cc    -c -o s283993_podprogram.o s283993_podprogram.c
+cc    -c -o s283954_podprogram.o s283954_podprogram.c
+cc    -c -o s283981_podprogram.o s283981_podprogram.c
+cc -o program s283991_podprogram.o s283950_podprogram.o s283972_podprogram.o s283992_podprogram.o main.o program_usage.o s0_podprogram.o s284012_podprogram.o s999_podprogram.o s283942_podprogram.o s279786_podprogram.o s283939_podprogram.o s282210_podprogram.o s283986_podprogram.o s283943_podprogram.o s283993_podprogram.o s283954_podprogram.o s283981_podprogram.o
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 255 = 0xFF
+Student Sztuczny nr indeksu: 999
+Program wczytuje liczbę całkowitą i drukuje jej kwadrat
+Podaj liczbę x: Liczba x do kwadratu wynosi: 49
+
+
+To jest tylko szablon przykładowego rozwiązania.
+
+Na początku podprogram ma wydrukować imię, nazwisko i numer indeksu studenta
+oraz krótkie wyjaśnienie co dany podprogram robi wraz z instrukcją obsługi,
+następnie wczytać ze standardowego wejścia dane wejściowe i wydrukować wynik
+
+rm *.o program
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn commit --username "$ME" -m "reintegracja galezi $ME do trunk"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Sending        .
+Sending        README
+Sending        main.c
+Sending        makefile
+Sending        program.h
+Adding         s283981_podprogram.c
+Transmitting file data ....done
+Committing transaction...
+Committed revision 108.
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ R=108
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # trunk dokladnie w rewizji reintegracji
+cd /tmp/app1-trunk
+svn update -r "$R" --username "$ME"
+Updating '.':
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+At revision 108.
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn info --show-item revision
+108
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ make
+echo 255 | ./program 283981
+echo 7 | ./program 999
+./program 0
+make clean
+cc    -c -o s283991_podprogram.o s283991_podprogram.c
+cc    -c -o s283950_podprogram.o s283950_podprogram.c
+cc    -c -o s283972_podprogram.o s283972_podprogram.c
+cc    -c -o s283992_podprogram.o s283992_podprogram.c
+cc    -c -o main.o main.c
+cc    -c -o program_usage.o program_usage.c
+cc    -c -o s0_podprogram.o s0_podprogram.c
+cc    -c -o s284012_podprogram.o s284012_podprogram.c
+cc    -c -o s999_podprogram.o s999_podprogram.c
+cc    -c -o s283942_podprogram.o s283942_podprogram.c
+cc    -c -o s279786_podprogram.o s279786_podprogram.c
+cc    -c -o s283939_podprogram.o s283939_podprogram.c
+cc    -c -o s282210_podprogram.o s282210_podprogram.c
+cc    -c -o s283986_podprogram.o s283986_podprogram.c
+cc    -c -o s283943_podprogram.o s283943_podprogram.c
+cc    -c -o s283993_podprogram.o s283993_podprogram.c
+cc    -c -o s283954_podprogram.o s283954_podprogram.c
+cc    -c -o s283981_podprogram.o s283981_podprogram.c
+cc -o program s283991_podprogram.o s283950_podprogram.o s283972_podprogram.o s283992_podprogram.o main.o program_usage.o s0_podprogram.o s284012_podprogram.o s999_podprogram.o s283942_podprogram.o s279786_podprogram.o s283939_podprogram.o s282210_podprogram.o s283986_podprogram.o s283943_podprogram.o s283993_podprogram.o s283954_podprogram.o s283981_podprogram.o
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 255 = 0xFF
+Student Sztuczny nr indeksu: 999
+Program wczytuje liczbę całkowitą i drukuje jej kwadrat
+Podaj liczbę x: Liczba x do kwadratu wynosi: 49
+
+
+To jest tylko szablon przykładowego rozwiązania.
+
+Na początku podprogram ma wydrukować imię, nazwisko i numer indeksu studenta
+oraz krótkie wyjaśnienie co dany podprogram robi wraz z instrukcją obsługi,
+następnie wczytać ze standardowego wejścia dane wejściowe i wydrukować wynik
+
+rm *.o program
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # tag v_283981 z rewizji reintegracji
+svn copy --username "$ME" "$P1/app_1/trunk@$R" "$P1/app_1/tags/v_$ME" \
+  -m "tag v_$ME: trunk@$R z podprogramem $ME"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Committing transaction...
+Committed revision 109.
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # pusty wynik = brak roznic
+svn diff --username "$ME" "$P1/app_1/trunk@$R" "$P1/app_1/tags/v_$ME"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # historia mojego pliku na galezi i w tagu
+svn log -v --username "$ME" "$P1/app_1/branches/$ME/s283981_podprogram.c"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r106 | 283981 | 2026-11-14 23:24:46 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   M /app_1/branches/283981/README
+   M /app_1/branches/283981/main.c
+   M /app_1/branches/283981/makefile
+   M /app_1/branches/283981/program.h
+   A /app_1/branches/283981/s283981_podprogram.c
+
+s283981_podprogram: zapis szesnastkowy
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn log -v --username "$ME" "$P1/app_1/tags/v_$ME/s283981_podprogram.c"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r109 | 283981 | 2026-11-14 23:40:00 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   A /app_1/tags/v_283981 (from /app_1/trunk:108)
+
+tag v_283981: trunk@108 z podprogramem 283981
+------------------------------------------------------------------------
+r108 | 283981 | 2026-11-14 23:38:38 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   M /app_1/trunk
+   M /app_1/trunk/README
+   M /app_1/trunk/main.c
+   M /app_1/trunk/makefile
+   M /app_1/trunk/program.h
+   A /app_1/trunk/s283981_podprogram.c (from /app_1/branches/283981/s283981_podprogram.c:107)
+
+reintegracja galezi 283981 do trunk
+------------------------------------------------------------------------
+r106 | 283981 | 2026-11-14 23:24:46 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   M /app_1/branches/283981/README
+   M /app_1/branches/283981/main.c
+   M /app_1/branches/283981/makefile
+   M /app_1/branches/283981/program.h
+   A /app_1/branches/283981/s283981_podprogram.c
+
+s283981_podprogram: zapis szesnastkowy
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # reintegracja wraz z rewizjami scalonymi z galezi
+svn log -g -v -r "$R" --username "$ME" "$P1/app_1/trunk@$R"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/p-1/app_1/trunk'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn log -g -v -r "$R" --username "$ME" "$P1/app_1/trunk@$R"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r108 | 283981 | 2026-11-14 23:38:38 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   M /app_1/trunk
+   M /app_1/trunk/README
+   M /app_1/trunk/main.c
+   M /app_1/trunk/makefile
+   M /app_1/trunk/program.h
+   A /app_1/trunk/s283981_podprogram.c (from /app_1/branches/283981/s283981_podprogram.c:107)
+
+reintegracja galezi 283981 do trunk
+------------------------------------------------------------------------
+r107 | 283981 | 2026-11-14 23:32:05 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   M /app_1/branches/283981
+Merged via: r108
+
+synchronizacja galezi 283981 z trunk
+------------------------------------------------------------------------
+r106 | 283981 | 2026-11-14 23:24:46 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   M /app_1/branches/283981/README
+   M /app_1/branches/283981/main.c
+   M /app_1/branches/283981/makefile
+   M /app_1/branches/283981/program.h
+   A /app_1/branches/283981/s283981_podprogram.c
+Merged via: r108
+
+s283981_podprogram: zapis szesnastkowy
+------------------------------------------------------------------------
+r105 | 283981 | 2026-11-14 23:13:53 +0100 (Sat, 14 Nov 2026) | 1 line
+Changed paths:
+   A /app_1/branches/283981 (from /app_1/trunk:104)
+Merged via: r108
+
+galaz 283981: podprogram s283981_podprogram
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn log -g --username "$ME" "$P1/app_1/tags/v_$ME/s283981_podprogram.c"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+------------------------------------------------------------------------
+r109 | 283981 | 2026-11-14 23:40:00 +0100 (Sat, 14 Nov 2026) | 1 line
+
+tag v_283981: trunk@108 z podprogramem 283981
+------------------------------------------------------------------------
+r108 | 283981 | 2026-11-14 23:38:38 +0100 (Sat, 14 Nov 2026) | 1 line
+
+reintegracja galezi 283981 do trunk
+------------------------------------------------------------------------
+r106 | 283981 | 2026-11-14 23:24:46 +0100 (Sat, 14 Nov 2026) | 1 line
+
+s283981_podprogram: zapis szesnastkowy
+------------------------------------------------------------------------
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # moje linie w plikach wspolnych
+svn blame -g --username "$ME" "$P1/app_1/tags/v_$ME/s283981_podprogram.c"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+     106     283981 #include "program.h"
+     106     283981 
+     106     283981 void s283981_podprogram(void)
+     106     283981 {
+     106     283981   unsigned int n, x;
+     106     283981   char cyfry[8];
+     106     283981   int i, len;
+     106     283981 
+     106     283981   printf("Student Szymon Stasieńko, nr indeksu 283981\n");
+     106     283981   printf("Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.\n");
+     106     283981   printf("Podaj liczbe n: ");
+     106     283981 
+     106     283981   if (scanf("%u", &n) != 1) {
+     106     283981     printf("Blad: oczekiwano nieujemnej liczby calkowitej.\n");
+     106     283981     return;
+     106     283981   }
+     106     283981 
+     106     283981   if (n == 0) {
+     106     283981     printf("0 = 0x0\n");
+     106     283981     return;
+     106     283981   }
+     106     283981 
+     106     283981   x = n;
+     106     283981   len = 0;
+     106     283981   while (x > 0) {
+     106     283981     cyfry[len++] = "0123456789ABCDEF"[x % 16];
+     106     283981     x /= 16;
+     106     283981   }
+     106     283981 
+     106     283981   printf("%u = 0x", n);
+     106     283981   for (i = len - 1; i >= 0; i--)
+     106     283981     putchar(cyfry[i]);
+     106     283981   printf("\n");
+     106     283981 }
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn blame -g --username "$ME" "$P1/app_1/tags/v_$ME/main.c"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+       1      admin #include "program.h"
+       1      admin 
+       1      admin 
+       1      admin int main(int argc, char *argv[])
+       1      admin {
+       1      admin 
+G      5        999   if(argc!=2)
+       1      admin     {
+       1      admin       program_usage();
+       1      admin       exit(EXIT_FAILURE);
+       1      admin     }
+       1      admin 
+       1      admin   {
+       1      admin     int idx=atoi(argv[1]);
+G     47     282210     switch( idx ) {
+G      5        999       case 0:
+G      5        999         s0_podprogram() ; // podprogram studenta o numerze indeksu 0
+G      5        999         break;
+G     47     282210       case 999:
+G     47     282210           s999_podprogram() ; // podprogram studenta o numerze indeksu 999
+G     47     282210           break;
+G     47     282210       case 282210:
+G     47     282210         s282210_podprogram() ; // podprogram studenta o numerze indeksu 282210
+G     47     282210         break;
+G     15     283942       case 283942:
+G     47     282210         s283942_podprogram() ; // podprogram studenta o numerze indeksu 283942
+G     47     282210         break;
+G     29     283992       case 283992:
+G     29     283992         s283992_podprogram();
+G     29     283992         break;
+      25     279786       case 279786:
+G     47     282210         s279786_podprogram() ; // podprogram studenta o numerze indeksu 279786
+G     47     282210         break;
+G     37     283939       case 283939:
+G     37     283939         s283939_podprogram(); // podprogram studenta o numerze indeksu 283939
+G     37     283939         break;
+G     56     283943       case 283943:
+G     56     283943         s283943_podprogram(); // podprogram studenta o numerze indeksu 283943
+G     56     283943         break;
+G     61     283986       case 283986:
+G     61     283986         s283986_podprogram(); // podprogram studenta o numerze indeksu 283986
+G     61     283986         break;
+G     67     283972       case 283972:
+G     67     283972         s283972_podprogram(); // podprogram studenta o numerze indeksu 283972
+G     67     283972         break;
+G     74     283950       case 283950:
+G     74     283950         s283950_podprogram(); // podprogram studenta o numerze indeksu 283950
+G     74     283950         break;
+G    100     283954       case 283954:
+G    100     283954         s283954_podprogram(); // podprogram studenta o numerze indeksu 283954
+G    100     283954         break;
+      90     283991       case 283991:
+      90     283991         s283991_podprogram();
+      90     283991         break;
+      87     283993       case 283993:
+      90     283991         s283993_podprogram();
+      90     283991         break;
+G     94     284012       case 284012:
+G     94     284012         s284012_podprogram(); // podprogram studenta o numerze indeksu 284012
+G     94     284012         break;
+G    106     283981       case 283981:
+G    106     283981         s283981_podprogram(); // podprogram studenta o numerze indeksu 283981
+G    106     283981         break;
+       1      admin       default:
+G     47     282210           printf("\nStudent o numerze indeksu %d nie wykonał jeszcze zadania\n\n",idx); 
+G     47     282210         break;
+       1      admin       }
+       1      admin   }
+       1      admin   exit(EXIT_SUCCESS);
+       1      admin }
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn blame -g --username "$ME" "$P1/app_1/tags/v_$ME/program.h" | grep -n 283981
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+30:G    106     283981 void s283981_podprogram(void); /* funkcja studenta 283981 */
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn blame -g --username "$ME" "$P1/app_1/tags/v_$ME/makefile" | grep -n 283981
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+12:G    106     283981            s283954_podprogram.o \
+13:G    106     283981            s283981_podprogram.o
+37:G    106     283981 s283981_podprogram.o : program.h
+38:G    106     283981 
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn blame -g --username "$ME" "$P1/app_1/tags/v_$ME/README" | grep -n 283981
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+26:G    106     283981     283981 - wczytuje nieujemną liczbę całkowitą i wypisuje ją w systemie szesnastkowym;
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # merge info trunk: moja galaz scalona
+svn mergeinfo --username "$ME" "$P1/app_1/branches/$ME" "$P1/app_1/trunk@$R"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+    youngest common ancestor
+    |         last full merge
+    |         |        tip of branch
+    |         |        |         repository path
+
+    104       107      109     
+    |         |        |       
+       --| |------------         app_1/branches/283981
+      /        \               
+     /          \              
+  -------| |------------         app_1/trunk
+                       |       
+                       108     
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # usuniecie galezi po reintegracji
+svn delete --username "$ME" "$P1/app_1/branches/$ME" \
+  -m "usuniecie galezi $ME po reintegracji"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Committing transaction...
+Committed revision 110.
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ svn list --username "$ME" "$P1/app_1/branches"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+283999/
+999/
+v_283999/
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ # program z tagu
+rm -rf /tmp/app1-tag
+svn checkout --username "$ME" "$P1/app_1/tags/v_$ME" /tmp/app1-tag
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    /tmp/app1-tag/README
+A    /tmp/app1-tag/main.c
+A    /tmp/app1-tag/makefile
+A    /tmp/app1-tag/program.h
+A    /tmp/app1-tag/s283981_podprogram.c
+A    /tmp/app1-tag/s283954_podprogram.c
+A    /tmp/app1-tag/s284012_podprogram.c
+A    /tmp/app1-tag/s283991_podprogram.c
+A    /tmp/app1-tag/s283993_podprogram.c
+A    /tmp/app1-tag/s283950_podprogram.c
+A    /tmp/app1-tag/s283972_podprogram.c
+A    /tmp/app1-tag/s283986_podprogram.c
+A    /tmp/app1-tag/s283943_podprogram.c
+A    /tmp/app1-tag/s282210_podprogram.c
+A    /tmp/app1-tag/s283939_podprogram.c
+A    /tmp/app1-tag/s283992_podprogram.c
+A    /tmp/app1-tag/s279786_podprogram.c
+A    /tmp/app1-tag/s283942_podprogram.c
+A    /tmp/app1-tag/program_usage.c
+A    /tmp/app1-tag/s0_podprogram.c
+A    /tmp/app1-tag/s999_podprogram.c
+ U   /tmp/app1-tag
+Checked out revision 110.
+stasienk@wsl2-u24.04-nokia:/tmp/app1-trunk 
+$ cd /tmp/app1-tag
+pwd
+make
+echo 255 | ./program 283981
+echo 10 | ./program 283981
+echo 0 | ./program 283981
+echo 7 | ./program 999
+./program 0
+make clean
+/tmp/app1-tag
+cc    -c -o s283991_podprogram.o s283991_podprogram.c
+cc    -c -o s283950_podprogram.o s283950_podprogram.c
+cc    -c -o s283972_podprogram.o s283972_podprogram.c
+cc    -c -o s283992_podprogram.o s283992_podprogram.c
+cc    -c -o main.o main.c
+cc    -c -o program_usage.o program_usage.c
+cc    -c -o s0_podprogram.o s0_podprogram.c
+cc    -c -o s284012_podprogram.o s284012_podprogram.c
+cc    -c -o s999_podprogram.o s999_podprogram.c
+cc    -c -o s283942_podprogram.o s283942_podprogram.c
+cc    -c -o s279786_podprogram.o s279786_podprogram.c
+cc    -c -o s283939_podprogram.o s283939_podprogram.c
+cc    -c -o s282210_podprogram.o s282210_podprogram.c
+cc    -c -o s283986_podprogram.o s283986_podprogram.c
+cc    -c -o s283943_podprogram.o s283943_podprogram.c
+cc    -c -o s283993_podprogram.o s283993_podprogram.c
+cc    -c -o s283954_podprogram.o s283954_podprogram.c
+cc    -c -o s283981_podprogram.o s283981_podprogram.c
+cc -o program s283991_podprogram.o s283950_podprogram.o s283972_podprogram.o s283992_podprogram.o main.o program_usage.o s0_podprogram.o s284012_podprogram.o s999_podprogram.o s283942_podprogram.o s279786_podprogram.o s283939_podprogram.o s282210_podprogram.o s283986_podprogram.o s283943_podprogram.o s283993_podprogram.o s283954_podprogram.o s283981_podprogram.o
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 255 = 0xFF
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 10 = 0xA
+Student Szymon Stasieńko, nr indeksu 283981
+Program wczytuje nieujemną liczbę całkowitą i wypisuje ją szesnastkowo.
+Podaj liczbe n: 0 = 0x0
+Student Sztuczny nr indeksu: 999
+Program wczytuje liczbę całkowitą i drukuje jej kwadrat
+Podaj liczbę x: Liczba x do kwadratu wynosi: 49
+
+
+To jest tylko szablon przykładowego rozwiązania.
+
+Na początku podprogram ma wydrukować imię, nazwisko i numer indeksu studenta
+oraz krótkie wyjaśnienie co dany podprogram robi wraz z instrukcją obsługi,
+następnie wczytać ze standardowego wejścia dane wejściowe i wydrukować wynik
+
+rm *.o program
+stasienk@wsl2-u24.04-nokia:/tmp/app1-tag 
+$ tmux capture-pane -p -S'-' -E'-' -J > /tmp/l3z1.log
+

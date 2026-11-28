@@ -1,0 +1,60 @@
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1 (master >)
+$ # Szymon Stasieńko 283981
+# Lista 3, zadanie 3 — liczba plikow ze slowem w rewizji operacyjnej
+cd /home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad3
+pwd
+/home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad3
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad3 (master >)
+$ ls -l l3z3.sh                                                                                                                     
+-rwxr-xr-x 1 stasienk stasienk 416 Nov 15 00:20 l3z3.sh
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad3 (master >)
+$ # rewizja 15
+./l3z3.sh 15 https://repo.cs.pwr.edu.pl/info/SP/l3/a/                                                                               
+a: 7
+aa: 3
+aaa: 1
+aaaab: 1
+aaabb: 1
+aab: 2
+aabab: 1
+aabbb: 1
+ab: 5
+aba: 1
+abaab: 1
+ababb: 1
+abb: 2
+abbab: 1
+abbbb: 1
+b: 7
+bab: 1
+bb: 3
+bbb: 1
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad3 (master >)
+$ # rewizja 18
+./l3z3.sh 18 https://repo.cs.pwr.edu.pl/info/SP/l3/a/                                                                               
+a: 7
+aa: 3
+aaa: 1
+aaaab: 1
+aaabb: 1
+aab: 2
+aabab: 1
+aabbb: 1
+ab: 5
+aba: 1
+abaab: 1
+ababb: 1
+abb: 2
+abbab: 1
+abbbb: 1
+b: 7
+bab: 1
+bb: 3
+bbb: 1
+c: 3
+d: 2
+dd: 1
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/SrodowiskoProgramisty/Lista3/zad3 (master >)
+$ tmux capture-pane -p -S'-' -E'-' -J > /tmp/l3z3.log
+less /tmp/l3z3.log
+

@@ -1,0 +1,358 @@
+^[[Astasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/ProgramowanieWspolbiezne (master >)
+$ # Szymon Stasieńko 283981                                                                                                                 
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/ProgramowanieWspolbiezne (master >)
+$ REPO=$(svn info --show-item url /home/stasienk/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/ProgramowanieWspolbiezne/Lista1)                           
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/ProgramowanieWspolbiezne (master >)
+$ svn export --username 283981 "$(svn info --show-item url)/Lista1" /tmp/Lista1pw                                                           
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/ProgramowanieWspolbiezne (master >)
+$ svn export --username 283981 "$(svn info --show-item url)/Lista1" /tmp/Lista1pw
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+A    /tmp/Lista1pw
+A    /tmp/Lista1pw/PW
+A    /tmp/Lista1pw/PW/ada
+A    /tmp/Lista1pw/PW/ada/tasks
+A    /tmp/Lista1pw/PW/bash-tools
+A    /tmp/Lista1pw/PW/go
+A    /tmp/Lista1pw/PW/go/goroutines
+A    /tmp/Lista1pw/PW/java
+A    /tmp/Lista1pw/PW/java/runnable
+A    /tmp/Lista1pw/zad1
+A    /tmp/Lista1pw/zad2
+A    /tmp/Lista1pw/zad3
+A    /tmp/Lista1pw/zad4
+A    /tmp/Lista1pw/zad5
+A    /tmp/Lista1pw/PW/java/runnable/MyRunnable1.java
+A    /tmp/Lista1pw/zad5/go.mod
+A    /tmp/Lista1pw/sprawozdanie.txt
+A    /tmp/Lista1pw/PW/.gitignore
+A    /tmp/Lista1pw/zad1/main.go
+A    /tmp/Lista1pw/PW/README.md
+A    /tmp/Lista1pw/zad3/go.mod
+A    /tmp/Lista1pw/PW/ada/tasks/mutex_template.adb
+A    /tmp/Lista1pw/zad4/travelers.adb
+A    /tmp/Lista1pw/PW/ada/tasks/random_seeds.adb
+A    /tmp/Lista1pw/PW/ada/tasks/random_seeds.ads
+A    /tmp/Lista1pw/PW/ada/tasks/tasks.adb
+A    /tmp/Lista1pw/PW/ada/tasks/tasks.gpr
+A    /tmp/Lista1pw/PW/ada/tasks/tasks2.adb
+A    /tmp/Lista1pw/PW/ada/tasks/tasks3.adb
+A    /tmp/Lista1pw/PW/ada/tasks/tasks4.adb
+A    /tmp/Lista1pw/PW/ada/tasks/tasks5.adb
+A    /tmp/Lista1pw/PW/ada/tasks/tasks6.adb
+A    /tmp/Lista1pw/PW/ada/tasks/tasks7.adb
+A    /tmp/Lista1pw/PW/ada/tasks/travelers.adb
+A    /tmp/Lista1pw/PW/bash-tools/display-travel-2.bash
+A    /tmp/Lista1pw/PW/bash-tools/display-travel.bash
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines1.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines1a.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines2.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines3.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines3a.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines3b.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines3c.go
+A    /tmp/Lista1pw/PW/go/goroutines/goroutines4.go
+A    /tmp/Lista1pw/PW/java/runnable/MyRunnable.java
+A    /tmp/Lista1pw/PW/java/runnable/MyRunnable2.java
+A    /tmp/Lista1pw/zad1/go.mod
+A    /tmp/Lista1pw/zad2/travelers.adb
+A    /tmp/Lista1pw/zad3/main.go
+A    /tmp/Lista1pw/zad5/main.go
+Exported revision 63.
+stasienk@wsl2-u24.04-nokia:~/PWr/Pwr/Sem5/MarcinKik/mk1/Sem5/ProgramowanieWspolbiezne (master >)
+$ cd /tmp/Lista1pw                                                                                                                          
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw 
+$ cd zad1
+go build -o travelers .
+./travelers > out1
+shasum out1
+eb96df9181faaa5eadb450e15a315fd9dc76dbae  out1
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ svn import out1 "$REPO/zad1/out1" -m "zad1 out1"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out1
+Committing transaction...
+Committed revision 64.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ ./travelers > out2
+shasum out2
+1b01bba991823dc0c4089addb8404bff2941b59d  out2
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ svn import out2 "$REPO/zad1/out2" -m "zad1 out2"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1/zad1/out2'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ svn import out2 "$REPO/zad1/out2" -m "zad1 out2"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out2
+Committing transaction...
+Committed revision 65.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ ./travelers > out3
+shasum out3
+cee13af0628085cc13e55cea910781e4cdff6848  out3
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ svn import out3 "$REPO/zad1/out3" -m "zad1 out3"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out3
+Committing transaction...
+Committed revision 66.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad1 
+$ cd ..
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw 
+$ cd zad2
+grep -n "Nr_Of_Travelers : constant Integer" travelers.adb
+12:  Nr_Of_Travelers : constant Integer := 15;
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ gnatmake -aI../PW/ada/tasks travelers.adb
+./travelers > out_n15
+shasum out_n15
+x86_64-linux-gnu-gcc-13 -c -I../PW/ada/tasks travelers.adb
+x86_64-linux-gnu-gcc-13 -c -I./ -I../PW/ada/tasks -I- /tmp/Lista1pw/PW/ada/tasks/random_seeds.adb
+x86_64-linux-gnu-gnatbind-13 -aI../PW/ada/tasks -x travelers.ali
+x86_64-linux-gnu-gnatlink-13 travelers.ali
+3e91af72052c21b16e52372aaabc0d651d428a87  out_n15
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ svn import out_n15 "$REPO/zad2/out_n15" -m "zad2 out_n15"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out_n15
+Committing transaction...
+Committed revision 67.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ sed -i 's/Nr_Of_Travelers : constant Integer := 15/Nr_Of_Travelers : constant Integer := 40/' travelers.adb
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ grep -n "Nr_Of_Travelers : constant Integer" travelers.adb                                                                                
+12:  Nr_Of_Travelers : constant Integer := 40;
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ gnatmake -aI../PW/ada/tasks travelers.adb
+./travelers > out_n40
+shasum out_n40
+x86_64-linux-gnu-gcc-13 -c -I../PW/ada/tasks travelers.adb
+x86_64-linux-gnu-gnatbind-13 -aI../PW/ada/tasks -x travelers.ali
+x86_64-linux-gnu-gnatlink-13 travelers.ali
+7899aa0f36b5ead398be1a810c07ff086d849171  out_n40
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ svn import out_n40 "$REPO/zad2/out_n40" -m "zad2 out_n40"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1/zad2/out_n40'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ svn import out_n40 "$REPO/zad2/out_n40" -m "zad2 out_n40"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out_n40
+Committing transaction...
+Committed revision 68.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ sed -i 's/Nr_Of_Travelers : constant Integer := 15/Nr_Of_Travelers : constant Integer := 25/' travelers.adb                               
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ grep -n "Nr_Of_Travelers : constant Integer" travelers.adb
+12:  Nr_Of_Travelers : constant Integer := 40;
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ sed -i 's/Nr_Of_Travelers : constant Integer := 40/Nr_Of_Travelers : constant Integer := 25/' travelers.adb                               
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ grep -n "Nr_Of_Travelers : constant Integer" travelers.adb                                                                                
+12:  Nr_Of_Travelers : constant Integer := 25;
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ gnatmake -aI../PW/ada/tasks travelers.adb
+x86_64-linux-gnu-gcc-13 -c -I../PW/ada/tasks travelers.adb
+x86_64-linux-gnu-gnatbind-13 -aI../PW/ada/tasks -x travelers.ali
+x86_64-linux-gnu-gnatlink-13 travelers.ali
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ ./travelers > out_25
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ shasum out_25
+260a79a653912e9ff5d84e861a95964a94c02189  out_25
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ svn import out_25 "$REPO/zad2/out_25" -m "zad2 out_25"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out_25
+Committing transaction...
+Committed revision 69.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad2 
+$ cd ..
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw 
+$ cd zad3
+go build -o travelers .
+./travelers > out_n15
+shasum out_n15
+0ebb1c8aa46637dd953e01eec220480a3d8ceae4  out_n15
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ svn import out_n15 "$REPO/zad3/out_n15" -m "zad3 out_n15"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1/zad3/out_n15'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ svn import out_n15 "$REPO/zad3/out_n15" -m "zad3 out_n15"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out_n15
+Committing transaction...
+Committed revision 70.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ sed -i 's/nrOfTravelers = 15/nrOfTravelers = 25/' main.go
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ go build -o travelers .
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ ./travelers > out_n25
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ shasum out_n25
+1581511be6702c51f4e1d535f17655520d4aebae  out_n25
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ svn import out_n25 "$REPO/zad3/out_n25" -m "zad3 out_n25"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out_n25
+Committing transaction...
+Committed revision 71.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ sed -i 's/nrOfTravelers = 25/nrOfTravelers = 40/' main.go
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ go build -o travelers .                                                                                                                   
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ ./travelers > out_n40                                                                                                                     
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ shasum out_n40
+c594699d5460b3413618a775088a5505a5a43b17  out_n40
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ svn import out_n40 "$REPO/zad3/out_n40" -m "zad3 out_n40"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out_n40
+Committing transaction...
+Committed revision 72.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad3 
+$ cd ..
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw 
+$ cd zad4
+gnatmake -aI../PW/ada/tasks travelers.adb
+./travelers > out1
+shasum out1
+x86_64-linux-gnu-gcc-13 -c -I../PW/ada/tasks travelers.adb
+x86_64-linux-gnu-gcc-13 -c -I./ -I../PW/ada/tasks -I- /tmp/Lista1pw/PW/ada/tasks/random_seeds.adb
+x86_64-linux-gnu-gnatbind-13 -aI../PW/ada/tasks -x travelers.ali
+x86_64-linux-gnu-gnatlink-13 travelers.ali
+6de55d6b167d0761a439efe03658a033404fc252  out1
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ svn import out1 "$REPO/zad4/out1" -m "zad4 out1"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1/zad4/out1'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ svn import out1 "$REPO/zad4/out1" -m "zad4 out1"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out1
+Committing transaction...
+Committed revision 73.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ ./travelers > out2
+shasum out2
+svn import out2 "$REPO/zad4/out2" -m "zad4 out2"
+39ca463208b42dcc66ff67a62d52ee271dc24d97  out2
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1/zad4/out2'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ svn import out2 "$REPO/zad4/out2" -m "zad4 out2"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out2
+Committing transaction...
+Committed revision 74.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ ./travelers > out3
+shasum out3
+svn import out3 "$REPO/zad4/out3" -m "zad4 out3"
+f6fadcabb53ea1914f20fdfe2548b0b70575aa69  out3
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+svn: E170013: Unable to connect to a repository at URL 'https://repo.cs.pwr.edu.pl/283981-dir/mk1/Sem5/ProgramowanieWspolbiezne/Lista1/zad4/out3'
+svn: E000104: Error running context: Connection reset by peer
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ svn import out3 "$REPO/zad4/out3" -m "zad4 out3"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out3
+Committing transaction...
+Committed revision 75.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad4 
+$ cd ..
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw 
+$ cd zad5
+go build -o travelers .
+./travelers > out1
+shasum out1
+9832805f20af8b8cf85905525c97bebd2f0e5462  out1
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad5 
+$ svn import out1 "$REPO/zad5/out1" -m "zad5 out1"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out1
+Committing transaction...
+Committed revision 76.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad5 
+$ ./travelers > out2
+shasum out2
+64e43ff85bea5744cfe8bee8dcc21543521db50b  out2
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad5 
+$ svn import out2 "$REPO/zad5/out2" -m "zad5 out2"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out2
+Committing transaction...
+Committed revision 77.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad5 
+$ ./travelers > out3
+shasum out3
+5ba7afd92ea820d40e1a9a4a5f951d76bbfa2110  out3
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad5 
+$ svn import out3 "$REPO/zad5/out3" -m "zad5 out3"
+Authentication realm: <https://repo.cs.pwr.edu.pl:443> Subversion Repository 
+Password for '283981': **********
+
+Adding         out3
+Committing transaction...
+Committed revision 78.
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw/zad5 
+$ cd ..
+stasienk@wsl2-u24.04-nokia:/tmp/Lista1pw 
+$ tmux capture-pane -p -S'-' -E'-' -J > sprawozdanie_tmux.txt
+
